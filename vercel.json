@@ -1,0 +1,194 @@
+{
+  "redirects": [
+    {
+      "source": "/tools/word-counter.html",
+      "destination": "/word-counter.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/png-to-jpg.html",
+      "destination": "/png-to-jpg.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-watermark.html",
+      "destination": "/pdf-watermark.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-to-jpg.html",
+      "destination": "/pdf-to-jpg.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-split.html",
+      "destination": "/pdf-split.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-page-numbers.html",
+      "destination": "/pdf-page-numbers.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-merge.html",
+      "destination": "/pdf-merge.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-delete-pages.html",
+      "destination": "/pdf-delete-pages.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/pdf-compression.html",
+      "destination": "/pdf-compression.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/img-resizer.html",
+      "destination": "/img-resizer.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/img-fmt-converter.html",
+      "destination": "/img-fmt-converter.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/img-crop.html",
+      "destination": "/img-crop.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/img-compress.html",
+      "destination": "/img-compress.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/heic-to-jpg.html",
+      "destination": "/heic-to-jpg.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/youtube-thumbnail-banner.html",
+      "destination": "/youtube-thumbnail-banner-maker.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/youtube-thumbnail-banner-maker.html",
+      "destination": "/youtube-thumbnail-banner-maker.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/visa-photo-maker.html",
+      "destination": "/visa-photo-maker.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/signature-resizer.html",
+      "destination": "/signature-resizer.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/rounded-corners.html",
+      "destination": "/rounded-corners-image.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/rotate-flip.html",
+      "destination": "/rotate-flip-image.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/redact-image.html",
+      "destination": "/redact-image.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/passport-size-photo-maker.html",
+      "destination": "/passport-size-photo-maker.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/linkedin-banner-profile-resizer.html",
+      "destination": "/linkedin-banner-profile-resizer.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/linkedin-banner-profile-photo.html",
+      "destination": "/linkedin-banner-profile-resizer.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/instagram-image-resizer.html",
+      "destination": "/instagram-image-resizer.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-requirement-checker.html",
+      "destination": "/image-requirement-checker.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-information-metadata.html",
+      "destination": "/image-information-metadata.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-colour-picker.html",
+      "destination": "/image-colour-picker.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/circle-crop.html",
+      "destination": "/circle-crop-image.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/change-background-colour.html",
+      "destination": "/change-image-background-color.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/borders-padding.html",
+      "destination": "/image-borders-padding.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/black-and-white-image.html",
+      "destination": "/black-and-white-image.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/adjust-image-colours.html",
+      "destination": "/adjust-image-colors.html",
+      "permanent": true
+    },
+    {
+      "source": "/tools/add-text-to-image.html",
+      "destination": "/add-text-to-image.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/resize-images-for-web.html",
+      "destination": "/blog/why-resizing-image-does-not-reduce-file-size.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pdf-organization-tips.html",
+      "destination": "/blog/split-rotate-merge-pdf.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/images-to-pdf-guide.html",
+      "destination": "/blog/online-image-pdf-editing-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/image-formats-explained.html",
+      "destination": "/blog/webp-avif-jpg-png-image-format-guide.html",
+      "permanent": true
+    }
+  ]
+}
