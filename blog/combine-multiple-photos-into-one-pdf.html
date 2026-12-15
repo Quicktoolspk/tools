@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <title>How to Combine Multiple Photos into One PDF Document | QuickToolsPK</title>
+    <meta name="description" content="Learn how to combine multiple JPG photos into one PDF online. Follow simple steps to select images, check page order, and download one document.">
+    <meta name="keywords" content="combine multiple photos into one PDF, multiple JPG to one PDF, combine JPG images into PDF, merge photos into one PDF, convert multiple images to PDF, JPG to PDF online, photos to PDF converter, create PDF from multiple pictures, combine pictures into one PDF document">
+    <link rel="canonical" href="https://quicktoolspk.com/blog/combine-multiple-photos-into-one-pdf.html">
+
+    <meta property="og:title" content="How to Combine Multiple Photos into One PDF Document">
+    <meta property="og:description" content="Learn how to combine multiple JPG photos into one PDF online. Follow simple steps to select images, check page order, and download one document.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://quicktoolspk.com/blog/combine-multiple-photos-into-one-pdf.html">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1568667256549-094345857637?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Combine Multiple Photos into One PDF Document">
+    <meta name="twitter:description" content="Turn multiple JPG images into a single PDF, with each picture placed on its own page.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS (Same as reference)
+           ============================================================ */
+        :root {
+            --navy: #0b1a33; --navy-soft: #1e2a44;
+            --text: #1f2a3d; --text-muted: #5b6b83; --text-subtle: #8494ab;
+            --bg: #fcfcfd; --bg-alt: #f4f6f9; --surface: #ffffff;
+            --border: #e2e8f0; --border-strong: #cbd5e1;
+            --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+            --danger: #dc2626; --danger-soft: #fef2f2;
+            --success: #059669; --success-soft: #ecfdf5;
+            --teal: #0d9488; --teal-soft: #ccfbf1;
+            --warning: #d97706; --warning-soft: #fffbeb;
+            --gradient-brand: linear-gradient(135deg, #2563eb 0%, #0ea5e9 60%, #0d9488 100%);
+            --gradient-navy: linear-gradient(135deg, #0b1a33 0%, #16304f 100%);
+            --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-full: 999px;
+            --shadow-xs: 0 1px 2px rgba(15,30,55,0.04);
+            --shadow-sm: 0 1px 3px rgba(15,30,55,0.06), 0 1px 2px rgba(15,30,55,0.04);
+            --shadow-md: 0 10px 30px -5px rgba(15,30,55,0.08), 0 4px 10px -4px rgba(15,30,55,0.04);
+            --shadow-lg: 0 30px 60px -12px rgba(15,30,55,0.12), 0 12px 24px -10px rgba(15,30,55,0.06);
+            --ease: cubic-bezier(0.22,0.61,0.36,1);
+            --t-fast: 0.18s var(--ease);
+            --t-med: 0.32s var(--ease);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', 'Plus Jakarta Sans', serif;
+            color: var(--navy); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700;
+        }
+        a { color: inherit; }
+        img, svg { display: block; max-width: 100%; }
+        .container { width: 100%; max-width: 1150px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 2.5rem); position: relative; z-index: 2; }
+
+        /* ============================================================
+           HEADER (Same as reference)
+           ============================================================ */
+        .site-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.82); backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid rgba(229,236,245,0.9);
+            transition: box-shadow var(--t-med), background var(--t-med);
+        }
+        .site-header.is-scrolled { box-shadow: var(--shadow-sm); background: rgba(255,255,255,0.94); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.85rem 0; position: relative; z-index: 2; max-width: 1200px; }
+        .brand { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; flex-shrink: 0; min-width: 0; }
+        .brand-mark { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--gradient-brand); color: #fff; box-shadow: 0 6px 16px -6px rgba(37,99,235,0.5); transition: transform var(--t-med); flex-shrink: 0; }
+        .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.04); }
+        .brand-mark .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+        .brand-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.15; min-width: 0; }
+        .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+        .brand-tag { font-size: 0.72rem; font-weight: 500; color: var(--text-subtle); margin-top: 2px; white-space: nowrap; }
+
+        .primary-nav { display: flex; align-items: center; min-width: 0; }
+        .nav-list { display: flex; align-items: center; gap: 0.2rem; list-style: none; }
+        .nav-link { display: inline-block; padding: 0.5rem 0.8rem; font-size: 0.9rem; font-weight: 500; color: var(--text); text-decoration: none; border-radius: var(--r-full); transition: color var(--t-fast), background var(--t-fast); white-space: nowrap; }
+        .nav-link:hover { color: var(--primary-dark); background: var(--primary-soft); }
+        .nav-cta { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: 0.4rem; padding: 0.6rem 1.1rem; font-size: 0.88rem; font-weight: 600; color: #fff; text-decoration: none; border-radius: var(--r-full); background: var(--gradient-navy); box-shadow: var(--shadow-sm); transition: transform var(--t-fast), box-shadow var(--t-fast); white-space: nowrap; }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .nav-cta .icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+        .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--navy); cursor: pointer; place-items: center; transition: background var(--t-fast), border-color var(--t-fast); flex-shrink: 0; }
+        .menu-toggle:hover { background: var(--primary-soft); border-color: #bfd4f7; }
+        .menu-toggle .icon { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+        /* ============================================================
+           BLOG HERO
+           ============================================================ */
+        .blog-hero {
+            position: relative;
+            background: #090f1d;
+            padding: 5rem 0 4rem;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .blog-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1568667256549-094345857637?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            opacity: 0.2; z-index: 1;
+        }
+        .blog-hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, #090f1d 15%, transparent 100%);
+            z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; text-align: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.4);
+            color: #60a5fa; padding: 0.4rem 1rem; border-radius: var(--r-full);
+            font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 600; 
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+            color: #fff; font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .hero-title span { color: #60a5fa; }
+        .hero-meta {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem;
+            color: #94a3b8; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+        }
+        .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+        /* ============================================================
+           MAIN LAYOUT
+           ============================================================ */
+        .page-main { flex: 1; padding-bottom: 5rem; }
+        .content-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 4rem; align-items: start; }
+        @media (max-width: 992px) { .content-layout { grid-template-columns: 1fr; gap: 3rem; } }
+
+        /* ============================================================
+           ARTICLE CONTENT
+           ============================================================ */
+        .article-body { background: var(--surface); border-radius: var(--r-lg); padding: 2.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+        @media (max-width: 600px) { .article-body { padding: 1.5rem; } }
+        
+        .article-body p { font-size: 1.05rem; line-height: 1.85; color: var(--text); margin-bottom: 1.5rem; }
+        .article-body h2 { font-family: 'Oswald', sans-serif; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.02em; margin: 2.5rem 0 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border); color: var(--navy); }
+        .article-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; margin: 1.75rem 0 0.75rem; color: var(--navy); }
+        .article-body ul, .article-body ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-body li { margin-bottom: 0.5rem; font-size: 1.05rem; line-height: 1.8; }
+        .article-body strong { font-weight: 700; color: var(--navy); }
+        .article-body a { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+        .article-body a:hover { color: var(--primary); }
+
+        /* ============================================================
+           FEATURED IMAGE BOX
+           ============================================================ */
+        .featured-img-container {
+            margin: 1.5rem 0 2.5rem;
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        .featured-img-container img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            transition: transform var(--t-med);
+        }
+        .featured-img-container:hover img { transform: scale(1.02); }
+        .img-caption {
+            background: var(--navy); color: #e2e8f0; padding: 0.75rem 1rem;
+            font-size: 0.8rem; font-family: 'Inter', sans-serif;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .img-caption span { font-style: italic; color: #94a3b8; }
+
+        /* ============================================================
+           TABLES
+           ============================================================ */
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+            border-radius: var(--r-md); overflow: hidden;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .data-table th {
+            background: var(--navy); color: #fff; font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 0.85rem 1rem; text-align: left;
+        }
+        .data-table td {
+            padding: 0.85rem 1rem; border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: var(--bg-alt); }
+        .data-table .highlight { font-weight: 700; color: var(--primary-dark); }
+
+        /* ============================================================
+           CALLOUT BOXES
+           ============================================================ */
+        .callout {
+            display: flex; align-items: flex-start; gap: 0.8rem;
+            padding: 1rem 1.25rem; background: var(--primary-soft);
+            border-left: 4px solid var(--primary); border-radius: var(--r-sm);
+            margin: 1.5rem 0; font-size: 0.95rem; color: var(--navy-soft); line-height: 1.6;
+        }
+        .callout i { color: var(--primary); font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+        .callout.warning { background: var(--warning-soft); border-left-color: var(--warning); }
+        .callout.warning i { color: var(--warning); }
+
+        /* ============================================================
+           CTA BANNER
+           ============================================================ */
+        .tool-cta-banner {
+            background: var(--gradient-navy); border-radius: var(--r-md);
+            padding: 1.5rem; margin: 1.5rem 0; position: relative;
+            overflow: hidden; display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+            text-decoration: none; transition: transform var(--t-fast);
+            box-shadow: var(--shadow-md);
+        }
+        .tool-cta-banner:hover { transform: translateY(-2px); }
+        .tool-cta-text { position: relative; z-index: 2; color: #fff; flex: 1; min-width: 200px; }
+        .tool-cta-text h4 { color: #fff; font-size: 1.15rem; margin-bottom: 0.3rem; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .tool-cta-text p { color: #a9b8ce; font-size: 0.9rem; margin: 0; line-height: 1.5; }
+        .tool-cta-btn {
+            position: relative; z-index: 2; background: rgba(255,255,255,0.15);
+            color: #fff; padding: 0.6rem 1.2rem; border-radius: var(--r-full);
+            font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.3);
+            white-space: nowrap; display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* ============================================================
+           FAQ
+           ============================================================ */
+        .faq-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+        .faq-item { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+        .faq-item[open] { background: var(--surface); box-shadow: var(--shadow-sm); }
+        .faq-item summary { list-style: none; cursor: pointer; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-chevron { width: 18px; height: 18px; color: var(--text-subtle); transition: transform var(--t-med); }
+        .faq-item[open] .faq-chevron { transform: rotate(180deg); color: var(--primary); }
+        .faq-answer { padding: 0 1.25rem 1.25rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* ============================================================
+           SIDEBAR
+           ============================================================ */
+        .sidebar { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 2rem; }
+        
+        .widget-search { background: var(--surface); border-radius: var(--r-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+        .search-form { display: flex; position: relative; }
+        .search-input {
+            width: 100%; padding: 0.85rem 1rem; padding-right: 3rem;
+            border: 1px solid var(--border); border-radius: var(--r-sm);
+            background: var(--bg-alt); font-family: inherit; font-size: 0.95rem;
+            transition: all var(--t-fast);
+        }
+        .search-input:focus { outline: none; border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px var(--primary-soft); }
+        .search-btn {
+            position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%);
+            background: var(--navy); color: #fff; border: none; border-radius: 6px;
+            width: 34px; height: 34px; display: grid; place-items: center; cursor: pointer;
+            transition: background var(--t-fast);
+        }
+        .search-btn:hover { background: var(--primary); }
+
+        .widget-categories { background: var(--surface); border-radius: var(--r-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+        .widget-title { font-family: 'Oswald', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--bg-alt); display: flex; align-items: center; gap: 0.5rem; }
+        .widget-title i { color: var(--primary); }
+        .category-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+        .category-list a {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.6rem 0.75rem; border-radius: 6px; text-decoration: none;
+            font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+            transition: all var(--t-fast); background: var(--bg-alt);
+        }
+        .category-list a:hover { background: var(--primary-soft); color: var(--primary-dark); transform: translateX(4px); }
+        .category-count { background: var(--surface); padding: 0.1rem 0.5rem; border-radius: var(--r-full); font-size: 0.75rem; font-weight: 700; color: var(--text-subtle); }
+
+        .widget-trending { background: var(--surface); border-radius: var(--r-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+        .trending-list { display: flex; flex-direction: column; gap: 1rem; }
+        .trending-item { display: flex; gap: 1rem; text-decoration: none; }
+        .trending-img { width: 70px; height: 70px; border-radius: var(--r-sm); object-fit: cover; flex-shrink: 0; transition: transform var(--t-fast); }
+        .trending-item:hover .trending-img { transform: scale(1.05); }
+        .trending-content { display: flex; flex-direction: column; justify-content: center; }
+        .trending-cat { font-family: 'Oswald', sans-serif; font-size: 0.65rem; color: var(--primary); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.2rem; }
+        .trending-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 0.2rem; transition: color var(--t-fast); }
+        .trending-item:hover .trending-title { color: var(--primary-dark); }
+        .trending-date { font-size: 0.7rem; color: var(--text-subtle); }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .site-footer { background: var(--gradient-navy); color: #c7d3e6; padding: 3.5rem 0 0; margin-top: 3rem; position: relative; z-index: 2; overflow: hidden; }
+        .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.75rem; position: relative; z-index: 2; max-width: 1200px; }
+        .footer-brand .brand-mark { background: rgba(255,255,255,0.1); box-shadow: none; border: 1px solid rgba(255,255,255,0.12); }
+        .footer-brand .brand-name { color: #fff; }
+        .footer-brand .brand-tag { color: #8fa3c0; }
+        .footer-about { margin-top: 1.1rem; font-size: 0.9rem; line-height: 1.7; color: #a9b8ce; max-width: 330px; }
+        .footer-col h4 { color: #fff; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+        .footer-col a { font-size: 0.88rem; color: #a9b8ce; text-decoration: none; transition: color var(--t-fast), padding-left var(--t-fast); }
+        .footer-col a:hover { color: #fff; padding-left: 3px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.4rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.82rem; color: #8fa3c0; position: relative; z-index: 2; max-width: 1200px; }
+        .footer-bottom a { color: #c7d3e6; text-decoration: none; }
+        .footer-bottom a:hover { color: #fff; }
+        .footer-legal { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; }
+
+        /* Responsive */
+        @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } .footer-col--legal { grid-column: 1 / -1; } .footer-col--legal ul { flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.5rem; } }
+        @media (max-width: 860px) {
+            .menu-toggle { display: grid; }
+            .primary-nav { position: fixed; top: 72px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg); padding: 0.75rem clamp(1rem, 4vw, 2rem) 1.25rem; transform: translateY(-12px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--t-med), transform var(--t-med), visibility var(--t-med); max-height: calc(100vh - 72px); overflow-y: auto; }
+            .primary-nav.is-open { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
+            .nav-list { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+            .nav-link { display: block; padding: 0.8rem 0.9rem; border-radius: 10px; font-size: 0.98rem; }
+            .nav-cta { margin: 0.5rem 0 0; justify-content: center; width: 100%; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .footer-brand { grid-column: 1 / -1; }
+            .footer-col--legal { grid-column: 1 / -1; }
+            .footer-col--legal ul { flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+            .header-inner { padding: 0.75rem 0; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+            .footer-brand { grid-column: auto; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-legal { justify-content: center; }
+            .brand-tag { display: none; }
+            .tool-cta-banner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner container">
+            <a href="/index.html" class="brand" aria-label="QuickToolsPK home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">QuickToolsPK</span>
+                    <span class="brand-tag">Free Online Tools for Everyday Tasks</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+                <svg class="icon" id="menuIconOpen" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon" id="menuIconClose" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="/index.html">Home</a></li>
+                    <li><a class="nav-link" href="/index.html#tools">All Tools</a></li>
+                    <li><a class="nav-link" href="/index.html#image-tools">Image Tools</a></li>
+                    <li><a class="nav-link" href="/index.html#more-tools">PDF Tools</a></li>
+                    <li><a class="nav-link" href="/about.html">About</a></li>
+                    <li><a class="nav-link" href="/contact.html">Contact</a></li>
+                    <li>
+                        <a class="nav-cta" href="/blog/index.html">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            Blog
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BLOG HERO -->
+    <section class="blog-hero">
+        <div class="container hero-content">
+            <span class="hero-badge"><i class="fas fa-images"></i> Image Conversion Guide</span>
+            <h1 class="hero-title">How to Combine Multiple Photos into <span>One PDF Document</span></h1>
+            <div class="hero-meta">
+                <span><i class="far fa-calendar-alt"></i> December 15, 2026</span>
+                <span><i class="far fa-clock"></i> 7 min read</span>
+                <span><i class="far fa-user"></i> By QuickToolsPK Team</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-main">
+        <div class="container">
+            <div class="content-layout">
+                
+                <!-- LEFT: ARTICLE -->
+                <article class="article-body">
+                    <p>Having several photographs saved as separate JPG files can make sharing and organizing them inconvenient. You may need to send ten pictures to a teacher, submit supporting images with an application, share receipts with an accountant, or keep scanned documents together.</p>
+                    <p>Sending every image separately can create unnecessary attachments and make it harder for someone to follow the correct order. A simple solution is to <strong>combine the pictures into one PDF document</strong>.</p>
+                    <p>With a JPG to PDF converter, you can select multiple images and turn them into a single file. Each photograph becomes its own PDF page, allowing you to share or store everything together.</p>
+                    <p>This guide explains how to combine multiple photos into one PDF online, prepare your images, check their order, and avoid common conversion problems.</p>
+
+                    <!-- FEATURED IMAGE -->
+                    <figure class="featured-img-container">
+                        <img src="https://images.unsplash.com/photo-1568667256549-094345857637?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Multiple JPG photos combined into one multi-page PDF document">
+                        <figcaption class="img-caption">
+                            <span>Combine several JPG photographs into one PDF, with each image placed on a separate page.</span>
+                            <span>Photo: Unsplash</span>
+                        </figcaption>
+                    </figure>
+
+                    <h2>Can You Combine Multiple Photos into One PDF?</h2>
+                    <p>Yes. You can select several JPG images at once and convert them into a single PDF document.</p>
+                    <p>Instead of creating a separate PDF for every photograph, the converter places each selected image on an individual page. For example, if you select five JPG photographs, the resulting PDF contains five pages.</p>
+                    <p>This is useful when you want to:</p>
+                    <ul>
+                        <li>Send multiple photos as one email attachment.</li>
+                        <li>Submit several document images through an online application.</li>
+                        <li>Organize receipts and invoices.</li>
+                        <li>Combine photographs of handwritten notes.</li>
+                        <li>Create a digital record of printed documents.</li>
+                        <li>Keep related pictures together in one file.</li>
+                    </ul>
+                    <p>The final PDF is easier to manage because you only need to download, store, and share one document.</p>
+
+                    <h2>How to Combine Multiple JPG Images into One PDF Online</h2>
+                    <p>QuickToolsPK has a <a href="https://www.quicktoolspk.com/JPG-to-PDF-Converter.html">JPG to PDF Converter</a> that supports selecting multiple JPG images together. Each image becomes a separate page in the resulting PDF.</p>
+                    <p>Follow these steps to create your document.</p>
+
+                    <h3>Step 1: Open the JPG to PDF Converter</h3>
+                    <p>Visit the <a href="https://www.quicktoolspk.com/JPG-to-PDF-Converter.html">QuickToolsPK JPG to PDF Converter</a>. You can use the tool directly in your browser without creating an account or installing desktop software.</p>
+
+                    <h3>Step 2: Select Multiple JPG Photos</h3>
+                    <p>Click the Select JPG files button. Browse your computer or device and select all the images you want to include in the PDF. You can also drag and drop multiple JPG files into the tool's upload area.</p>
+                    <p>Before continuing, make sure you have selected every photograph you need. It is easier to check the collection before conversion than to discover a missing page after downloading the document.</p>
+
+                    <h3>Step 3: Review the Selected Image Previews</h3>
+                    <p>After selecting your files, the tool displays a preview for each image. Take a moment to check the thumbnails and confirm that the intended photographs are included.</p>
+                    <p>Pay attention to:</p>
+                    <ul>
+                        <li>Missing photographs.</li>
+                        <li>Duplicate images.</li>
+                        <li>Blurry or incomplete pictures.</li>
+                        <li>Sideways or upside-down photos.</li>
+                        <li>Images that should not be included in the document.</li>
+                    </ul>
+                    <p>The preview list is important because the resulting PDF follows the order in which the images appear there. QuickToolsPK provides a red remove control on each thumbnail, allowing you to remove an unwanted image before conversion.</p>
+
+                    <h3>Step 4: Choose the Quality Setting</h3>
+                    <p>The converter includes a quality slider ranging from 0% to 100%. A higher setting generally preserves more visual detail but produces a larger PDF.</p>
+                    <p>If your pictures contain important text, receipts, signatures, or small details, prioritize clarity. If you are combining ordinary photographs for simple sharing, you can compare the default setting with a higher or lower value depending on your file-size needs.</p>
+                    <p>Remember that reducing image quality too much can make small details harder to read.</p>
+
+                    <h3>Step 5: Convert All Photos into One PDF</h3>
+                    <p>Once your selected images and quality setting are ready, click Convert to PDF. The tool generates one PDF document containing all the selected images. Each photograph is placed on a separate page and scaled to fit.</p>
+
+                    <h3>Step 6: Download and Check the PDF</h3>
+                    <p>The completed PDF downloads automatically. Open the file using a PDF reader and check:</p>
+                    <ul>
+                        <li>Whether all expected pages are present.</li>
+                        <li>Whether the page order is correct.</li>
+                        <li>Whether the photographs are displayed in the right orientation.</li>
+                        <li>Whether important details are readable.</li>
+                        <li>Whether the file opens correctly.</li>
+                    </ul>
+                    <p>Once everything looks right, you can share the PDF through email, upload it to a website, or save it for later.</p>
+
+                    <!-- CTA BANNER -->
+                    <a href="https://www.quicktoolspk.com/JPG-to-PDF-Converter.html" class="tool-cta-banner">
+                        <div class="tool-cta-text">
+                            <h4>Try the QuickToolsPK JPG to PDF Converter</h4>
+                            <p>Select multiple JPG images and combine them into one organized PDF.</p>
+                        </div>
+                        <div class="tool-cta-btn">
+                            Open Tool <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <h2>How Are Multiple Photos Arranged Inside a PDF?</h2>
+                    <p>When you combine several photographs into one PDF, each image becomes a separate page.</p>
+                    <p>For example, imagine you have six pictures of a printed document. The resulting PDF will contain six pages:</p>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Selected image</th>
+                                <th>PDF result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Photo 1</td><td class="highlight">Page 1</td></tr>
+                            <tr><td>Photo 2</td><td class="highlight">Page 2</td></tr>
+                            <tr><td>Photo 3</td><td class="highlight">Page 3</td></tr>
+                            <tr><td>Photo 4</td><td class="highlight">Page 4</td></tr>
+                            <tr><td>Photo 5</td><td class="highlight">Page 5</td></tr>
+                            <tr><td>Photo 6</td><td class="highlight">Page 6</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p>The order matters because the person opening your document will normally read it from the first page to the last.</p>
+                    <p>QuickToolsPK uses the order displayed in its selected-image preview list. Review that list before converting. The current interface does not advertise a separate drag-and-drop page-reordering control, so do not assume you can rearrange pages after selection.</p>
+                    <p>For documents that must follow a specific sequence, prepare and check the image selection carefully before creating the PDF.</p>
+
+                    <h2>How to Prepare Photos Before Combining Them</h2>
+                    <p>A little preparation can make the final PDF easier to read and more professional.</p>
+
+                    <h3>1. Use Clear Original Photographs</h3>
+                    <p>Choose the original JPG files whenever possible. Avoid using tiny thumbnails, heavily compressed images, or screenshots of photographs if the original files are available. If you are photographing paper documents, use enough light and keep the camera steady so the text remains readable.</p>
+
+                    <h3>2. Keep Related Photos Together</h3>
+                    <p>If the PDF is for a particular task, collect the relevant images in one folder before starting. For example, an expense report might contain receipt photographs, invoice images, and supporting payment screenshots. Keeping related files together makes it easier to select the correct images and avoid accidentally including unrelated pictures.</p>
+
+                    <h3>3. Check Image Orientation</h3>
+                    <p>Some photographs may appear sideways or upside down. Check each image before conversion. If an original photo is incorrectly oriented, correct it using an image editor before adding it to the PDF. Do not assume that every converter will automatically correct every image orientation.</p>
+
+                    <h3>4. Remove Unnecessary Images</h3>
+                    <p>More pages do not always make a document more useful. Remove duplicate photographs, unrelated pictures, and images that do not support the purpose of the PDF. A shorter, organized document is usually easier to review.</p>
+
+                    <h3>5. Check the Image Format</h3>
+                    <p>QuickToolsPK's JPG to PDF tool accepts JPG and JPEG files. If some of your images are saved as PNG or WebP, convert them to JPG first using the <a href="https://www.quicktoolspk.com/img-fmt-converter.html">QuickToolsPK Image Format Converter</a>.</p>
+
+                    <h2>Common Situations Where Combining Photos into One PDF Is Useful</h2>
+
+                    <h3>1. Combining Receipts for Expense Reports</h3>
+                    <p>If you have several receipts from a business trip or work-related purchase, you can put their photographs into one PDF. This makes it easier to send the images together to an accountant, manager, or finance department. Check that the dates, totals, and merchant details remain readable before submitting the document.</p>
+
+                    <h3>2. Submitting Documents for Job Applications</h3>
+                    <p>Some employers ask applicants to provide supporting documents as PDF attachments. If you have photographs of certificates, identification documents, or other permitted supporting material, combining them into one PDF may make submission easier. Always follow the employer's instructions about file order, accepted formats, and whether separate attachments are required.</p>
+
+                    <h3>3. Organizing School and College Work</h3>
+                    <p>Students often take photographs of handwritten assignments, diagrams, class notes, and other educational materials. Putting these images into one PDF helps keep related pages together instead of sending many separate image files. Check that every page is clear enough for a teacher or reviewer to read.</p>
+
+                    <h3>4. Creating a Digital Record of Paper Documents</h3>
+                    <p>You may have printed records that you want to store digitally. Photograph or scan each page, save the images as JPG files, and combine them into one PDF. This can help organize household records, receipts, reports, and other documents.</p>
+
+                    <h3>5. Sharing Product or Project Photographs</h3>
+                    <p>Businesses and freelancers sometimes need to send several photographs of a product, project, or completed task. A PDF can keep these pictures together in one attachment. It is especially useful when the recipient needs to review a collection of images rather than download them individually.</p>
+
+                    <h2>One PDF from Multiple Photos vs. Multiple Separate Image Files</h2>
+                    <p>Both methods have advantages, but they serve different purposes.</p>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Separate JPG files</th>
+                                <th>One PDF document</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Number of attachments</td><td>Several files</td><td>One file</td></tr>
+                            <tr><td>Page organization</td><td>Managed individually</td><td>Organized as PDF pages</td></tr>
+                            <tr><td>Sharing multiple pictures</td><td>Can require many attachments</td><td>One document to share</td></tr>
+                            <tr><td>Viewing sequence</td><td>Depends on file arrangement</td><td>Follows PDF page order</td></tr>
+                            <tr><td>Best for</td><td>Individual image use</td><td>Reports, submissions, and records</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p>If someone needs to edit or reuse each photograph separately, sending the original JPG files may be more suitable. If the recipient needs to review all the images together, a single PDF is often more convenient.</p>
+
+                    <h2>Why Is Your PDF Larger Than Expected?</h2>
+                    <p>A PDF containing many photographs can become a large file. This is normal because the document includes the image data from the selected photographs, along with the PDF structure.</p>
+                    <p>Here are a few ways to manage the file size:</p>
+
+                    <h3>Use Appropriate Image Quality</h3>
+                    <p>The QuickToolsPK quality slider allows you to choose a balance between visual detail and file size. Higher settings generally preserve more detail but create larger files.</p>
+
+                    <h3>Avoid Unnecessarily Large Source Images</h3>
+                    <p>If your photographs contain far more pixels than you need for ordinary screen viewing, you may be able to resize them before conversion. However, do not reduce their dimensions if you need to print the document or preserve small details. You can use the <a href="https://www.quicktoolspk.com/img-resizer.html">QuickToolsPK Image Resizer</a> when resizing is appropriate.</p>
+
+                    <h3>Compress the Finished PDF</h3>
+                    <p>If the final PDF is too large for an email attachment or upload form, try the <a href="https://www.quicktoolspk.com/pdf-compress.html">QuickToolsPK PDF Compressor</a>. After compression, open the document and check whether all important image details remain readable. Always keep an original copy before applying compression.</p>
+
+                    <h2>Can You Combine Photos with an Existing PDF?</h2>
+                    <p>If you already have a PDF document and want to add photographs to it, the process is slightly different.</p>
+                    <p>First, convert your JPG images into a PDF using the JPG to PDF Converter. Then use a PDF merger to combine the newly created PDF with your existing document.</p>
+                    <p>QuickToolsPK's <a href="https://www.quicktoolspk.com/merge-pdf.html">Merge PDF</a> tool allows you to select multiple PDF files, arrange their order, and combine them into one document.</p>
+                    <p>This is useful when you have:</p>
+                    <ul>
+                        <li>An existing report and additional photographs.</li>
+                        <li>A PDF application form and supporting documents.</li>
+                        <li>Separate PDF files that need to become one document.</li>
+                        <li>Multiple image collections that have already been converted into PDFs.</li>
+                    </ul>
+                    <p>The important distinction is that the JPG to PDF tool converts images into pages, while the Merge PDF tool combines existing PDF documents.</p>
+
+                    <h2>Common Mistakes to Avoid</h2>
+                    <ul>
+                        <li><strong>Selecting the Wrong Images:</strong> Before conversion, check every preview. An unrelated or duplicate photograph can make the final document confusing.</li>
+                        <li><strong>Ignoring the Page Order:</strong> The order of your images determines how the resulting PDF is organized. Review the preview list before converting.</li>
+                        <li><strong>Uploading Unsupported Image Formats:</strong> The JPG to PDF tool accepts JPG and JPEG files. Convert PNG or WebP images to JPG before selecting them.</li>
+                        <li><strong>Using Blurry Photographs:</strong> Converting a blurry image into a PDF will not make it clearer. Start with readable, high-quality photographs.</li>
+                        <li><strong>Forgetting to Check the Final PDF:</strong> Do not assume the document is correct just because the download completed. Open the PDF and review every page before sending it.</li>
+                    </ul>
+
+                    <h2>Quick Summary: Combine Multiple Photos into One PDF</h2>
+                    <ul>
+                        <li>Collect all the JPG photographs you need.</li>
+                        <li>Open the QuickToolsPK JPG to PDF Converter.</li>
+                        <li>Select multiple images together.</li>
+                        <li>Review the image previews and their order.</li>
+                        <li>Choose a suitable quality setting.</li>
+                        <li>Click Convert to PDF.</li>
+                        <li>Download and inspect the finished document.</li>
+                        <li>Compress the PDF only if its size needs to be reduced.</li>
+                    </ul>
+
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>How do I combine multiple photos into one PDF?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Open a JPG to PDF converter, select all the photographs you want to include, review the image previews, choose a quality setting, and convert. Each selected image becomes a separate page in the resulting PDF.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I put 10 pictures into one PDF?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. QuickToolsPK allows you to select multiple JPG images in one conversion. Each image is placed on its own page in the resulting document.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Does each photo become a separate PDF page?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. QuickToolsPK creates one PDF with one selected image per page. For example, eight selected JPG images produce an eight-page PDF.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I combine photos from my phone into one PDF?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes, provided the photographs are available in JPG or JPEG format. Open the converter in your mobile browser and select the images from your device. If your phone photos are in HEIC format, convert them to JPG first.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I combine JPG and PNG images in the same conversion?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">The QuickToolsPK JPG to PDF tool accepts JPG and JPEG files. Convert PNG images to JPG first using the Image Format Converter, then select the resulting JPG files.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Will combining multiple photos reduce their quality?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">The result depends on the selected quality setting. QuickToolsPK provides a slider from 0% to 100%. Higher settings generally preserve more visual detail but create larger files. Review the downloaded PDF to make sure it meets your needs.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>How can I put photos in the correct order?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Check the selected-image preview list before conversion. The resulting PDF follows the order shown in that list. The current tool does not advertise a separate drag-to-reorder feature.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Is there a way to combine photos with an existing PDF?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. First convert the photographs into a PDF, then use a PDF merger to combine that file with your existing document.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Is QuickToolsPK's JPG to PDF tool free?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. The tool is free to use and does not require an account or registration.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Are my photos uploaded to a server?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">The QuickToolsPK tool page states that images are read locally and the PDF is generated in your browser using jsPDF. It says the files are not uploaded to a server.</div>
+                        </details>
+                    </div>
+
+                    <h2>Final Thoughts</h2>
+                    <p>Combining multiple photographs into one PDF is a practical way to organize images for sharing, applications, reports, and everyday records.</p>
+                    <p>Instead of sending many separate attachments, you can create one document with each photograph on its own page. The key is to select the right images, review their order, choose an appropriate quality setting, and check the finished PDF before sharing it.</p>
+                    <p>If you need to put several JPG photographs into one document, try the <a href="https://www.quicktoolspk.com/JPG-to-PDF-Converter.html">QuickToolsPK JPG to PDF Converter</a>. Select your images, convert them together, and download one organized PDF file.</p>
+                </article>
+
+                <!-- RIGHT: SIDEBAR -->
+                <aside class="sidebar">
+                    
+                    <!-- Search Widget -->
+                    <div class="widget-search">
+                        <form class="search-form" onsubmit="event.preventDefault(); alert('Search is a demo feature.');">
+                            <input type="text" class="search-input" placeholder="Search articles..." aria-label="Search">
+                            <button type="submit" class="search-btn" aria-label="Submit Search"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+
+                    <!-- Categories Widget -->
+                    <div class="widget-categories">
+                        <h3 class="widget-title"><i class="fas fa-layer-group"></i> Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="#">Image Tools <span class="category-count">24</span></a></li>
+                            <li><a href="#">PDF Tools <span class="category-count">16</span></a></li>
+                            <li><a href="#">Converters <span class="category-count">18</span></a></li>
+                            <li><a href="#">Compression <span class="category-count">12</span></a></li>
+                            <li><a href="#">Editing Guides <span class="category-count">8</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Trending Widget -->
+                    <div class="widget-trending">
+                        <h3 class="widget-title"><i class="fas fa-fire"></i> Trending Now</h3>
+                        <div class="trending-list">
+                            
+                            <a href="/blog/convert-jpg-to-pdf-without-losing-quality.html" class="trending-item">
+                                <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Convert JPG to PDF" class="trending-img">
+                                <div class="trending-content">
+                                    <span class="trending-cat">Image Tools</span>
+                                    <div class="trending-title">How to Convert JPG to PDF Without Losing Quality</div>
+                                    <div class="trending-date">Dec 15, 2026</div>
+                                </div>
+                            </a>
+
+                            <a href="/blog/change-photo-background-to-white-online.html" class="trending-item">
+                                <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Change Photo Background to White" class="trending-img">
+                                <div class="trending-content">
+                                    <span class="trending-cat">Image Editing</span>
+                                    <div class="trending-title">How to Change a Photo Background to White Online</div>
+                                    <div class="trending-date">Nov 20, 2026</div>
+                                </div>
+                            </a>
+
+                            <a href="/blog/real-madrid-vs-psv-champions-league-2026.html" class="trending-item">
+                                <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Real Madrid vs PSV" class="trending-img">
+                                <div class="trending-content">
+                                    <span class="trending-cat">Sports</span>
+                                    <div class="trending-title">Real Madrid vs PSV: Champions League Preview</div>
+                                    <div class="trending-date">Nov 24, 2026</div>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a href="/index.html" class="brand" aria-label="QuickToolsPK home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-name">QuickToolsPK</span>
+                            <span class="brand-tag">Free Online Tools for Everyday Tasks</span>
+                        </span>
+                    </a>
+                    <p class="footer-about">Fast, private, and free image and PDF tools that work right in your browser. No accounts, no uploads, no clutter.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/img-compress.html">Image Compressor</a></li>
+                        <li><a href="/img-resizer.html">Image Resizer</a></li>
+                        <li><a href="/img-fmt-converter.html">Image Format Converter</a></li>
+                        <li><a href="/JPG-to-PDF-Converter.html">JPG to PDF Converter</a></li>
+                        <li><a href="/social-media-image-resizer.html">Social Media Image Resizer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Popular Categories</h4>
+                    <ul>
+                        <li><a href="/index.html#image-tools">Image Tools</a></li>
+                        <li><a href="/index.html#more-tools">PDF Tools</a></li>
+                        <li><a href="/index.html#image-tools">Converters</a></li>
+                        <li><a href="/img-compress.html">Compressors</a></li>
+                        <li><a href="/blog/index.html" target="_blank" rel="noopener">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about.html">About Us</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                        <li><a href="/updates.html">Updates</a></li>
+                        <li><a href="/index.html#faq">FAQ</a></li>
+                        <li><a href="/index.html#faq">How It Works</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-col--legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2024 QuickToolsPK. All rights reserved.</span>
+                <ul class="footer-legal" aria-label="Legal links">
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        'use strict';
+        const siteHeader = document.getElementById('siteHeader');
+        const menuToggle = document.getElementById('menuToggle');
+        const primaryNav = document.getElementById('primaryNav');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        let ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                window.requestAnimationFrame(function () {
+                    siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        function setMenu(open) {
+            primaryNav.classList.toggle('is-open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuIconOpen.style.display = open ? 'none' : 'block';
+            menuIconClose.style.display = open ? 'block' : 'none';
+        }
+        menuToggle.addEventListener('click', function () { setMenu(!primaryNav.classList.contains('is-open')); });
+        primaryNav.addEventListener('click', function (e) {
+            if (e.target.closest('a') && window.innerWidth <= 860) setMenu(false);
+        });
+        document.addEventListener('click', function (e) {
+            if (!primaryNav.contains(e.target) && !menuToggle.contains(e.target) && primaryNav.classList.contains('is-open')) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) { setMenu(false); menuToggle.focus(); }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 860 && primaryNav.classList.contains('is-open')) setMenu(false);
+        });
+    })();
+    </script>
+</body>
+</html>
