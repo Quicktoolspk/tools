@@ -1,6 +1,6 @@
 # ============================================================
 # robots.txt for QuickToolsPK
-# https://quicktoolspk.com/robots.txt
+# https://www.quicktoolspk.com/robots.txt
 # Last updated: November 2026
 # ============================================================
 
@@ -276,7 +276,7 @@ Disallow: /
 # SITEMAPS
 # Replace with your actual sitemap URL(s) once published
 # ------------------------------------------------------------
-Sitemap: https://quicktoolspk.com/sitemap.xml
+Sitemap: https://www.quicktoolspk.com/sitemap.xml
 # Sitemap: https://quicktoolspk.com/sitemap_index.xml
 # Sitemap: https://quicktoolspk.com/blog/sitemap.xml
 
