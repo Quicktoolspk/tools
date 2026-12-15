@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <title>How to Merge Multiple PDF Files into One Document for Free | QuickToolsPK</title>
+    <meta name="description" content="Learn how to merge multiple PDF files into one document for free. Follow this simple guide to combine PDFs, arrange file order, and download one organized document.">
+    <meta name="keywords" content="merge multiple PDF files into one document, merge PDF files online free, combine multiple PDFs into one, merge PDF documents online, join PDF files into one document, combine PDF files for free, online PDF merger, merge PDF files without software, combine PDF documents into one file">
+    <link rel="canonical" href="https://quicktoolspk.com/blog/merge-multiple-pdf-files-into-one-document.html">
+
+    <meta property="og:title" content="How to Merge Multiple PDF Files into One Document for Free">
+    <meta property="og:description" content="Learn how to merge multiple PDF files into one document for free. Follow this simple guide to combine PDFs, arrange file order, and download one organized document.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://quicktoolspk.com/blog/merge-multiple-pdf-files-into-one-document.html">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Merge Multiple PDF Files into One Document for Free">
+    <meta name="twitter:description" content="Combine PDFs, arrange file order, and download one organized document.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS
+           ============================================================ */
+        :root {
+            --navy: #0b1a33; --navy-soft: #1e2a44;
+            --text: #1f2a3d; --text-muted: #5b6b83; --text-subtle: #8494ab;
+            --bg: #f7f9fc; --bg-alt: #f1f5fb; --surface: #ffffff;
+            --border: #e2e8f0; --border-strong: #cbd5e1;
+            --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+            --danger: #dc2626; --danger-soft: #fef2f2;
+            --success: #059669; --success-soft: #ecfdf5;
+            --teal: #0d9488; --teal-soft: #ccfbf1;
+            --warning: #d97706; --warning-soft: #fffbeb;
+            --gradient-brand: linear-gradient(135deg, #2563eb 0%, #0ea5e9 60%, #0d9488 100%);
+            --gradient-navy: linear-gradient(135deg, #0b1a33 0%, #16304f 100%);
+            --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-full: 999px;
+            --shadow-xs: 0 1px 2px rgba(15,30,55,0.04);
+            --shadow-sm: 0 1px 3px rgba(15,30,55,0.06), 0 1px 2px rgba(15,30,55,0.04);
+            --shadow-md: 0 10px 30px -5px rgba(15,30,55,0.08), 0 4px 10px -4px rgba(15,30,55,0.04);
+            --shadow-lg: 0 30px 60px -12px rgba(15,30,55,0.12), 0 12px 24px -10px rgba(15,30,55,0.06);
+            --ease: cubic-bezier(0.22,0.61,0.36,1);
+            --t-fast: 0.18s var(--ease);
+            --t-med: 0.32s var(--ease);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', 'Plus Jakarta Sans', serif;
+            color: var(--navy); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700;
+        }
+        a { color: inherit; }
+        img, svg { display: block; max-width: 100%; }
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 2.5rem); position: relative; z-index: 2; }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .site-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.82); backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid rgba(229,236,245,0.9);
+            transition: box-shadow var(--t-med), background var(--t-med);
+        }
+        .site-header.is-scrolled { box-shadow: var(--shadow-sm); background: rgba(255,255,255,0.94); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.85rem 0; position: relative; z-index: 2; max-width: 1240px; }
+        .brand { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; flex-shrink: 0; min-width: 0; }
+        .brand-mark { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--gradient-brand); color: #fff; box-shadow: 0 6px 16px -6px rgba(37,99,235,0.5); transition: transform var(--t-med); flex-shrink: 0; }
+        .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.04); }
+        .brand-mark .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+        .brand-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.15; min-width: 0; }
+        .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+        .brand-tag { font-size: 0.72rem; font-weight: 500; color: var(--text-subtle); margin-top: 2px; white-space: nowrap; }
+
+        .primary-nav { display: flex; align-items: center; min-width: 0; }
+        .nav-list { display: flex; align-items: center; gap: 0.2rem; list-style: none; }
+        .nav-link { display: inline-block; padding: 0.5rem 0.8rem; font-size: 0.9rem; font-weight: 500; color: var(--text); text-decoration: none; border-radius: var(--r-full); transition: color var(--t-fast), background var(--t-fast); white-space: nowrap; }
+        .nav-link:hover { color: var(--primary-dark); background: var(--primary-soft); }
+        .nav-cta { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: 0.4rem; padding: 0.6rem 1.1rem; font-size: 0.88rem; font-weight: 600; color: #fff; text-decoration: none; border-radius: var(--r-full); background: var(--gradient-navy); box-shadow: var(--shadow-sm); transition: transform var(--t-fast), box-shadow var(--t-fast); white-space: nowrap; }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .nav-cta .icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+        .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--navy); cursor: pointer; place-items: center; transition: background var(--t-fast), border-color var(--t-fast); flex-shrink: 0; }
+        .menu-toggle:hover { background: var(--primary-soft); border-color: #bfd4f7; }
+        .menu-toggle .icon { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .blog-hero {
+            position: relative;
+            background: #090f1d;
+            padding: 5rem 0 4rem;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+        }
+        .blog-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            opacity: 0.18; z-index: 1;
+        }
+        .blog-hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, #090f1d 15%, transparent 100%);
+            z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; text-align: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.4);
+            color: #60a5fa; padding: 0.4rem 1rem; border-radius: var(--r-full);
+            font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 600; 
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4.8vw, 3.4rem);
+            color: #fff; font-weight: 800; line-height: 1.18; margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .hero-title span { color: #60a5fa; }
+        .hero-meta {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem;
+            color: #94a3b8; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+        }
+        .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+        /* ============================================================
+           NEW CENTERED LAYOUT
+           ============================================================ */
+        .page-main { flex: 1; padding-bottom: 5rem; }
+        .article-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 2.5rem;
+            align-items: start;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+        @media (max-width: 1024px) {
+            .article-shell { grid-template-columns: 1fr; }
+            .side-rail { order: 2; }
+        }
+
+        /* ============================================================
+           ARTICLE CARD
+           ============================================================ */
+        .article-body {
+            background: var(--surface);
+            border-radius: var(--r-lg);
+            padding: 2.75rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+        @media (max-width: 600px) { .article-body { padding: 1.5rem; } }
+
+        .article-body p { font-size: 1.05rem; line-height: 1.85; color: var(--text); margin-bottom: 1.5rem; }
+        .article-body h2 {
+            font-family: 'Oswald', sans-serif; font-size: 1.5rem; text-transform: uppercase;
+            letter-spacing: 0.02em; margin: 2.75rem 0 1rem; padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border); color: var(--navy);
+        }
+        .article-body h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem;
+            margin: 1.75rem 0 0.75rem; color: var(--navy);
+        }
+        .article-body ul, .article-body ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-body li { margin-bottom: 0.55rem; font-size: 1.05rem; line-height: 1.8; }
+        .article-body strong { font-weight: 700; color: var(--navy); }
+        .article-body a { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+        .article-body a:hover { color: var(--primary); }
+
+        /* Featured Image */
+        .featured-img-container {
+            margin: 1.5rem 0 2.5rem;
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        .featured-img-container img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            transition: transform var(--t-med);
+        }
+        .featured-img-container:hover img { transform: scale(1.02); }
+        .img-caption {
+            background: var(--navy); color: #e2e8f0; padding: 0.75rem 1rem;
+            font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .img-caption span { font-style: italic; color: #94a3b8; }
+
+        /* Tables */
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+            border-radius: var(--r-md); overflow: hidden;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .data-table th {
+            background: var(--navy); color: #fff; font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 0.85rem 1rem; text-align: left;
+        }
+        .data-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: var(--bg-alt); }
+
+        /* CTA Banner */
+        .tool-cta-banner {
+            background: var(--gradient-navy);
+            border-radius: var(--r-md);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            text-decoration: none;
+            transition: transform var(--t-fast);
+            box-shadow: var(--shadow-md);
+        }
+        .tool-cta-banner:hover { transform: translateY(-2px); }
+        .tool-cta-text { position: relative; z-index: 2; color: #fff; flex: 1; min-width: 200px; }
+        .tool-cta-text h4 { color: #fff; font-size: 1.15rem; margin-bottom: 0.3rem; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .tool-cta-text p { color: #a9b8ce; font-size: 0.9rem; margin: 0; line-height: 1.5; }
+        .tool-cta-btn {
+            position: relative; z-index: 2; background: rgba(255,255,255,0.15);
+            color: #fff; padding: 0.6rem 1.2rem; border-radius: var(--r-full);
+            font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.3);
+            white-space: nowrap; display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* FAQ */
+        .faq-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+        .faq-item { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+        .faq-item[open] { background: var(--surface); box-shadow: var(--shadow-sm); }
+        .faq-item summary { list-style: none; cursor: pointer; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-chevron { width: 18px; height: 18px; color: var(--text-subtle); transition: transform var(--t-med); }
+        .faq-item[open] .faq-chevron { transform: rotate(180deg); color: var(--primary); }
+        .faq-answer { padding: 0 1.25rem 1.25rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* ============================================================
+           ANIMATED SIDE RAIL
+           ============================================================ */
+        .side-rail {
+            position: sticky;
+            top: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .rail-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .rail-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--bg-alt);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .rail-title i { color: var(--primary); }
+
+        /* Animated step icons */
+        .rail-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .rail-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.6rem 0.5rem;
+            border-radius: var(--r-sm);
+            transition: background var(--t-fast);
+            text-decoration: none;
+            color: inherit;
+        }
+        .rail-step:hover { background: var(--primary-soft); }
+        .rail-step-icon {
+            width: 34px; height: 34px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: transform var(--t-med), background var(--t-fast), color var(--t-fast);
+        }
+        .rail-step:hover .rail-step-icon {
+            transform: translateY(-2px) scale(1.05);
+            background: var(--primary);
+            color: #fff;
+        }
+        .rail-step-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.4;
+        }
+        .rail-step-text small {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+            font-weight: 400;
+        }
+
+        /* Animated feature badges */
+        .rail-badges {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+        .rail-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.75rem 0.5rem;
+            background: var(--bg-alt);
+            border-radius: var(--r-sm);
+            text-align: center;
+            transition: transform var(--t-fast), box-shadow var(--t-fast);
+        }
+        .rail-badge:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .rail-badge i {
+            font-size: 1.1rem;
+            color: var(--primary);
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+        .rail-badge:nth-child(2) i { animation-delay: 0.4s; color: var(--teal); }
+        .rail-badge:nth-child(3) i { animation-delay: 0.8s; color: var(--warning); }
+        .rail-badge:nth-child(4) i { animation-delay: 1.2s; color: var(--success); }
+        .rail-badge span {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Animated progress ring */
+        .rail-progress {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+        }
+        .progress-ring {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0deg 360deg, var(--bg-alt) 0deg);
+            display: grid;
+            place-items: center;
+            animation: spinRing 8s linear infinite;
+        }
+        .progress-ring-inner {
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: grid;
+            place-items: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            animation: spinRingReverse 8s linear infinite;
+        }
+        @keyframes spinRing { to { transform: rotate(360deg); } }
+        @keyframes spinRingReverse { to { transform: rotate(-360deg); } }
+        .rail-progress p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Quick links */
+        .rail-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .rail-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 0.7rem;
+            border-radius: var(--r-sm);
+            background: var(--bg-alt);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all var(--t-fast);
+        }
+        .rail-link:hover {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            transform: translateX(4px);
+        }
+        .rail-link i { color: var(--primary); font-size: 0.85rem; }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .site-footer { background: var(--gradient-navy); color: #c7d3e6; padding: 3.5rem 0 0; margin-top: 3rem; position: relative; z-index: 2; overflow: hidden; }
+        .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.75rem; position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; }
+        .footer-brand .brand-mark { background: rgba(255,255,255,0.1); box-shadow: none; border: 1px solid rgba(255,255,255,0.12); }
+        .footer-brand .brand-name { color: #fff; }
+        .footer-brand .brand-tag { color: #8fa3c0; }
+        .footer-about { margin-top: 1.1rem; font-size: 0.9rem; line-height: 1.7; color: #a9b8ce; max-width: 330px; }
+        .footer-col h4 { color: #fff; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+        .footer-col a { font-size: 0.88rem; color: #a9b8ce; text-decoration: none; transition: color var(--t-fast), padding-left var(--t-fast); }
+        .footer-col a:hover { color: #fff; padding-left: 3px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.4rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.82rem; color: #8fa3c0; position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; }
+        .footer-bottom a { color: #c7d3e6; text-decoration: none; }
+        .footer-bottom a:hover { color: #fff; }
+        .footer-legal { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+            .footer-col--legal { grid-column: 1 / -1; }
+            .footer-col--legal ul { flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+        }
+        @media (max-width: 860px) {
+            .menu-toggle { display: grid; }
+            .primary-nav { position: fixed; top: 72px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg); padding: 0.75rem clamp(1rem, 4vw, 2rem) 1.25rem; transform: translateY(-12px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--t-med), transform var(--t-med), visibility var(--t-med); max-height: calc(100vh - 72px); overflow-y: auto; }
+            .primary-nav.is-open { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
+            .nav-list { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+            .nav-link { display: block; padding: 0.8rem 0.9rem; border-radius: 10px; font-size: 0.98rem; }
+            .nav-cta { margin: 0.5rem 0 0; justify-content: center; width: 100%; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .footer-brand { grid-column: 1 / -1; }
+            .footer-col--legal { grid-column: 1 / -1; }
+            .footer-col--legal ul { flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+            .header-inner { padding: 0.75rem 0; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+            .footer-brand { grid-column: auto; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-legal { justify-content: center; }
+            .brand-tag { display: none; }
+            .tool-cta-banner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner container">
+            <a href="/index.html" class="brand" aria-label="QuickToolsPK home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">QuickToolsPK</span>
+                    <span class="brand-tag">Free Online Tools for Everyday Tasks</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+                <svg class="icon" id="menuIconOpen" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon" id="menuIconClose" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="/index.html">Home</a></li>
+                    <li><a class="nav-link" href="/index.html#tools">All Tools</a></li>
+                    <li><a class="nav-link" href="/index.html#image-tools">Image Tools</a></li>
+                    <li><a class="nav-link" href="/index.html#more-tools">PDF Tools</a></li>
+                    <li><a class="nav-link" href="/about.html">About</a></li>
+                    <li><a class="nav-link" href="/contact.html">Contact</a></li>
+                    <li>
+                        <a class="nav-cta" href="/blog/index.html">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            Blog
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="blog-hero">
+        <div class="container hero-content">
+            <span class="hero-badge"><i class="fas fa-object-group"></i> PDF Tools Guide</span>
+            <h1 class="hero-title">How to Merge Multiple PDF Files into <span>One Document for Free</span></h1>
+            <div class="hero-meta">
+                <span><i class="far fa-calendar-alt"></i> December 15, 2026</span>
+                <span><i class="far fa-clock"></i> 6 min read</span>
+                <span><i class="far fa-user"></i> By QuickToolsPK Team</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="page-main">
+        <div class="container">
+            <div class="article-shell">
+
+                <!-- ARTICLE -->
+                <article class="article-body">
+                    <p>Working with several PDF files can quickly become inconvenient. You might have separate documents for a work report, school assignment, business proposal, invoice, or application. Sending each file individually can make the process confusing for both you and the person receiving them.</p>
+                    <p>A simpler solution is to <strong>merge multiple PDF files into one document</strong>. Instead of managing several attachments, you can combine your PDFs into a single file that is easier to organize, share, store, and review.</p>
+                    <p>You do not necessarily need expensive software or a desktop application to do this. A free online PDF merger can combine your documents directly in your browser.</p>
+                    <p>In this guide, you will learn how to merge multiple PDF files into one document, arrange them in the correct order, avoid common mistakes, and check the final file before sharing it.</p>
+
+                    <figure class="featured-img-container">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="How to merge multiple PDF files into one document online">
+                        <figcaption class="img-caption">
+                            <span>Combine several PDF documents into one organized file.</span>
+                            <span>Photo: Unsplash</span>
+                        </figcaption>
+                    </figure>
+
+                    <h2>Why Combine Multiple PDF Files into One Document?</h2>
+                    <p>There are several practical reasons to combine separate PDF documents.</p>
+
+                    <h3>1. Make Documents Easier to Share</h3>
+                    <p>Imagine sending a client five separate PDF attachments containing a proposal, pricing details, project timeline, company information, and terms. The recipient has to open and manage every file separately. Combining them into one PDF makes the information easier to access and review.</p>
+
+                    <h3>2. Organize School or College Assignments</h3>
+                    <p>Students often work with separate PDFs for assignments, research material, notes, and reference documents. Merging them can create one organized submission or study document. Always check your instructor's submission requirements before combining files.</p>
+
+                    <h3>3. Keep Business Records Together</h3>
+                    <p>Businesses frequently handle invoices, receipts, reports, purchase orders, and supporting documents. Combining related PDFs can make records easier to store and retrieve. For example, you could create one monthly expense document from separate PDF receipts and reports.</p>
+
+                    <h3>4. Prepare Documents for Applications</h3>
+                    <p>Some application processes request several supporting documents. If the instructions allow one combined PDF, you can merge the required files into a single document. However, follow the receiving organization's file-size, page-order, and naming requirements.</p>
+
+                    <h2>How to Merge Multiple PDF Files into One Document Online for Free</h2>
+                    <p>You can use the free <a href="https://www.quicktoolspk.com/merge-pdf.html">QuickToolsPK Merge PDF tool</a> to combine multiple PDF documents directly in your browser.</p>
+                    <p>Follow these steps:</p>
+
+                    <h3>Step 1: Open the Merge PDF Tool</h3>
+                    <p>Visit the <a href="https://www.quicktoolspk.com/merge-pdf.html">QuickToolsPK Merge PDF tool</a>. You can use the tool without installing a separate desktop application.</p>
+
+                    <h3>Step 2: Select Your PDF Files</h3>
+                    <p>Choose the PDF documents you want to combine from your device. Select at least two PDF files. Before adding them, make sure you have selected the correct documents and that none of the files are missing.</p>
+
+                    <h3>Step 3: Arrange the Files in the Correct Order</h3>
+                    <p>The order of your selected PDFs matters because it determines how their pages appear in the combined document. For example, if you are preparing a business report, you might arrange the files like this:</p>
+                    <ul>
+                        <li>Cover page</li>
+                        <li>Introduction</li>
+                        <li>Main report</li>
+                        <li>Supporting information</li>
+                        <li>References or appendices</li>
+                    </ul>
+                    <p>Use the tool's drag-and-drop reordering feature to arrange the selected PDF files before merging.</p>
+
+                    <h3>Step 4: Merge Your PDF Documents</h3>
+                    <p>After checking the file selection and order, start the merging process. The tool combines the selected PDF files into one document. QuickToolsPK processes the merge locally in your browser using PDF technology rather than requiring you to upload the documents to a server.</p>
+
+                    <h3>Step 5: Download the Combined PDF</h3>
+                    <p>Once the merge is complete, download the resulting PDF to your device. Open the downloaded file and review its pages to make sure everything appears in the expected order.</p>
+
+                    <a href="https://www.quicktoolspk.com/merge-pdf.html" class="tool-cta-banner">
+                        <div class="tool-cta-text">
+                            <h4>Try the QuickToolsPK Merge PDF Tool</h4>
+                            <p>Select multiple PDFs, arrange their order, and combine them directly in your browser.</p>
+                        </div>
+                        <div class="tool-cta-btn">
+                            Open Tool <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <h2>What Should You Check Before Merging PDF Files?</h2>
+                    <p>A few minutes of preparation can help you avoid mistakes.</p>
+
+                    <h3>Check the File Order</h3>
+                    <p>Decide which document should appear first and which should come last. A proposal, for example, usually makes more sense when the introduction appears before the supporting documents.</p>
+
+                    <h3>Remove Unnecessary Documents</h3>
+                    <p>Make sure you have not selected duplicate, outdated, or unrelated files. Merging unnecessary documents can make the final PDF harder to navigate.</p>
+
+                    <h3>Check Page Orientation</h3>
+                    <p>Some PDFs contain portrait pages, while others contain landscape pages. A merger generally retains the original page orientation, so review the combined document if the files use different layouts.</p>
+
+                    <h3>Review File Sizes</h3>
+                    <p>Large PDFs can require more browser memory and take longer to process. If your documents are unusually large, consider reducing their file sizes before merging. You can use the <a href="https://www.quicktoolspk.com/pdf-compress.html">QuickToolsPK PDF Compressor</a> to make a PDF smaller when necessary.</p>
+
+                    <h3>Use Clear File Names</h3>
+                    <p>Before selecting documents, give them meaningful names such as Project-Introduction.pdf, Project-Report.pdf, and Project-Appendix.pdf. Clear names make it easier to identify the correct files and arrange them.</p>
+
+                    <h2>Common Problems When Merging PDF Files</h2>
+
+                    <h3>The PDFs Appear in the Wrong Order</h3>
+                    <p>This usually happens when files are selected in an unintended sequence or the order is not checked before merging.</p>
+                    <p><strong>Solution:</strong> Review the file list and use the available reordering controls before starting the merge.</p>
+
+                    <h3>A PDF Will Not Open or Merge</h3>
+                    <p>A file may be damaged, incomplete, or password-protected. Some encrypted PDFs cannot be processed by browser-based merging tools.</p>
+                    <p><strong>Solution:</strong> Open the original PDF in a trusted PDF reader. If it requires a password, use the authorized password or create an accessible copy through a permitted method before trying again.</p>
+
+                    <h3>The Combined PDF Is Too Large</h3>
+                    <p>Combining several documents does not automatically reduce their file sizes. The final PDF can be larger than any individual source file.</p>
+                    <p><strong>Solution:</strong> Compress unusually large source PDFs where appropriate, or compress the final document after merging. Check that the resulting text and images remain readable.</p>
+
+                    <h3>Some Pages Have Different Sizes</h3>
+                    <p>PDFs can contain different page dimensions, such as Letter, Legal, and A4. Merging does not automatically make all pages the same size.</p>
+                    <p><strong>Solution:</strong> Review the page dimensions and appearance of the final document. If consistent page sizes are required, standardize the source documents before merging.</p>
+
+                    <h2>Can You Merge PDF Files Without Installing Software?</h2>
+                    <p>Yes. Browser-based PDF tools can combine multiple documents without requiring a desktop application.</p>
+                    <p>QuickToolsPK's Merge PDF tool processes files locally in your browser. This means the documents are not uploaded to a remote server for the merging operation.</p>
+                    <p>For private or confidential documents, it is still important to use a trusted device, keep your browser updated, and understand the privacy requirements of the documents you are handling.</p>
+
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>How can I merge multiple PDF files into one document for free?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Open a free online PDF merger, select your PDF files, arrange them in the required order, and start the merging process. Download the combined document when it is ready.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I combine more than two PDF files?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. A PDF merger can combine multiple documents into one file. The practical number and total size you can process may depend on your device, available browser memory, and the tool's limitations.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Does merging PDF files reduce their quality?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Merging PDF pages is different from converting them into images. A page-copying merger can preserve the original page content without rasterizing it. However, the exact handling of document features can vary between tools.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I change the order of PDF files before merging?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. QuickToolsPK's Merge PDF tool includes a drag-and-drop option for arranging the selected PDF files before combining them.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I merge password-protected PDF files?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Not every merger supports encrypted or password-protected PDFs. A file that requires a password may fail to load. Use the authorized password and check whether the PDF needs to be unlocked before merging.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I merge PDF files on a phone?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Browser-based PDF tools can work on mobile devices, although processing larger documents may be more comfortable on a desktop or laptop.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Will merging PDFs automatically make the final file smaller?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">No. Merging combines documents; it does not necessarily compress them. You may need a separate PDF compression tool to reduce the final file size.</div>
+                        </details>
+                    </div>
+
+                    <h2>Conclusion</h2>
+                    <p>Merging multiple PDF files into one document is a practical way to organize reports, assignments, business records, and supporting documents. Instead of managing several attachments, you can create one combined PDF that is easier to share and review.</p>
+                    <p>With the <a href="https://www.quicktoolspk.com/merge-pdf.html">QuickToolsPK Merge PDF tool</a>, you can select multiple PDFs, arrange their order, and combine them directly in your browser without installing additional software.</p>
+                    <p>Before sharing your final document, review the page order, orientation, readability, and file size to make sure everything is ready.</p>
+                    <p>Combine your PDF documents today with QuickToolsPK.</p>
+                </article>
+
+                <!-- SIDE RAIL WITH ANIMATED ICONS -->
+                <aside class="side-rail">
+                    <!-- Step-by-step animated icons -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-list-ol"></i> Steps at a Glance</div>
+                        <div class="rail-steps">
+                            <a href="#step-1" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-folder-open"></i></span>
+                                <span class="rail-step-text">Open the tool <small>Launch Merge PDF in your browser</small></span>
+                            </a>
+                            <a href="#step-2" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-file-pdf"></i></span>
+                                <span class="rail-step-text">Select PDFs <small>Choose two or more files</small></span>
+                            </a>
+                            <a href="#step-3" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-arrows-alt-v"></i></span>
+                                <span class="rail-step-text">Arrange order <small>Drag to reorder documents</small></span>
+                            </a>
+                            <a href="#step-4" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-object-group"></i></span>
+                                <span class="rail-step-text">Merge files <small>Combine into one document</small></span>
+                            </a>
+                            <a href="#step-5" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-download"></i></span>
+                                <span class="rail-step-text">Download PDF <small>Review and save the result</small></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Animated feature badges -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-star"></i> Why QuickToolsPK</div>
+                        <div class="rail-badges">
+                            <div class="rail-badge">
+                                <i class="fas fa-lock"></i>
+                                <span>Local processing</span>
+                            </div>
+                            <div class="rail-badge">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>100% Free</span>
+                            </div>
+                            <div class="rail-badge">
+                                <i class="fas fa-bolt"></i>
+                                <span>Fast merger</span>
+                            </div>
+                            <div class="rail-badge">
+                                <i class="fas fa-user-slash"></i>
+                                <span>No account</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animated progress ring -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-sync-alt"></i> Merge Progress</div>
+                        <div class="rail-progress">
+                            <div class="progress-ring">
+                                <div class="progress-ring-inner">PDF</div>
+                            </div>
+                            <p>Combine multiple PDFs into one clean, organized document.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick links -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-link"></i> Related Tools</div>
+                        <div class="rail-links">
+                            <a href="https://www.quicktoolspk.com/merge-pdf.html" class="rail-link">
+                                <i class="fas fa-object-group"></i> Merge PDF
+                            </a>
+                            <a href="https://www.quicktoolspk.com/pdf-compress.html" class="rail-link">
+                                <i class="fas fa-compress"></i> PDF Compressor
+                            </a>
+                            <a href="https://www.quicktoolspk.com/JPG-to-PDF-Converter.html" class="rail-link">
+                                <i class="fas fa-file-image"></i> JPG to PDF
+                            </a>
+                            <a href="/index.html" class="rail-link">
+                                <i class="fas fa-tools"></i> All Tools
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a href="/index.html" class="brand" aria-label="QuickToolsPK home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-name">QuickToolsPK</span>
+                            <span class="brand-tag">Free Online Tools for Everyday Tasks</span>
+                        </span>
+                    </a>
+                    <p class="footer-about">Fast, private, and free image and PDF tools that work right in your browser. No accounts, no uploads, no clutter.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/img-compress.html">Image Compressor</a></li>
+                        <li><a href="/img-resizer.html">Image Resizer</a></li>
+                        <li><a href="/img-fmt-converter.html">Image Format Converter</a></li>
+                        <li><a href="/JPG-to-PDF-Converter.html">JPG to PDF Converter</a></li>
+                        <li><a href="/social-media-image-resizer.html">Social Media Image Resizer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Popular Categories</h4>
+                    <ul>
+                        <li><a href="/index.html#image-tools">Image Tools</a></li>
+                        <li><a href="/index.html#more-tools">PDF Tools</a></li>
+                        <li><a href="/index.html#image-tools">Converters</a></li>
+                        <li><a href="/img-compress.html">Compressors</a></li>
+                        <li><a href="/blog/index.html" target="_blank" rel="noopener">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about.html">About Us</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                        <li><a href="/updates.html">Updates</a></li>
+                        <li><a href="/index.html#faq">FAQ</a></li>
+                        <li><a href="/index.html#faq">How It Works</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-col--legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2024 QuickToolsPK. All rights reserved.</span>
+                <ul class="footer-legal" aria-label="Legal links">
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        'use strict';
+        const siteHeader = document.getElementById('siteHeader');
+        const menuToggle = document.getElementById('menuToggle');
+        const primaryNav = document.getElementById('primaryNav');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        let ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                window.requestAnimationFrame(function () {
+                    siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        function setMenu(open) {
+            primaryNav.classList.toggle('is-open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuIconOpen.style.display = open ? 'none' : 'block';
+            menuIconClose.style.display = open ? 'block' : 'none';
+        }
+        menuToggle.addEventListener('click', function () { setMenu(!primaryNav.classList.contains('is-open')); });
+        primaryNav.addEventListener('click', function (e) {
+            if (e.target.closest('a') && window.innerWidth <= 860) setMenu(false);
+        });
+        document.addEventListener('click', function (e) {
+            if (!primaryNav.contains(e.target) && !menuToggle.contains(e.target) && primaryNav.classList.contains('is-open')) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) { setMenu(false); menuToggle.focus(); }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 860 && primaryNav.classList.contains('is-open')) setMenu(false);
+        });
+    })();
+    </script>
+</body>
+</html>
