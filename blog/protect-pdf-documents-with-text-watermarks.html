@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <title>How to Protect PDF Documents with Text Watermarks | QuickToolsPK</title>
+    <meta name="description" content="Learn how to protect PDF documents with text watermarks. Discover how to mark files as confidential, identify ownership, label drafts, and improve document handling.">
+    <meta name="keywords" content="protect PDF documents with text watermarks, text watermark for PDF, add confidential watermark to PDF, watermark PDF documents online, PDF ownership watermark, add copyright text to PDF, protect PDF from unauthorized sharing, add draft watermark to PDF, PDF document branding, add text to every PDF page">
+    <link rel="canonical" href="https://quicktoolspk.com/blog/protect-pdf-documents-with-text-watermarks.html">
+
+    <meta property="og:title" content="How to Protect PDF Documents with Text Watermarks">
+    <meta property="og:description" content="Learn how to protect PDF documents with text watermarks. Discover how to mark files as confidential, identify ownership, label drafts, and improve document handling.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://quicktoolspk.com/blog/protect-pdf-documents-with-text-watermarks.html">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1568667256549-094345857637?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Protect PDF Documents with Text Watermarks">
+    <meta name="twitter:description" content="Mark files as confidential, identify ownership, label drafts, and improve document handling.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           DESIGN TOKENS
+           ============================================================ */
+        :root {
+            --navy: #0b1a33; --navy-soft: #1e2a44;
+            --text: #1f2a3d; --text-muted: #5b6b83; --text-subtle: #8494ab;
+            --bg: #f7f9fc; --bg-alt: #f1f5fb; --surface: #ffffff;
+            --border: #e2e8f0; --border-strong: #cbd5e1;
+            --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+            --danger: #dc2626; --danger-soft: #fef2f2;
+            --success: #059669; --success-soft: #ecfdf5;
+            --teal: #0d9488; --teal-soft: #ccfbf1;
+            --warning: #d97706; --warning-soft: #fffbeb;
+            --gradient-brand: linear-gradient(135deg, #2563eb 0%, #0ea5e9 60%, #0d9488 100%);
+            --gradient-navy: linear-gradient(135deg, #0b1a33 0%, #16304f 100%);
+            --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-full: 999px;
+            --shadow-xs: 0 1px 2px rgba(15,30,55,0.04);
+            --shadow-sm: 0 1px 3px rgba(15,30,55,0.06), 0 1px 2px rgba(15,30,55,0.04);
+            --shadow-md: 0 10px 30px -5px rgba(15,30,55,0.08), 0 4px 10px -4px rgba(15,30,55,0.04);
+            --shadow-lg: 0 30px 60px -12px rgba(15,30,55,0.12), 0 12px 24px -10px rgba(15,30,55,0.06);
+            --ease: cubic-bezier(0.22,0.61,0.36,1);
+            --t-fast: 0.18s var(--ease);
+            --t-med: 0.32s var(--ease);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            color: var(--text); background: var(--bg); line-height: 1.7; font-size: 16px;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', 'Plus Jakarta Sans', serif;
+            color: var(--navy); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700;
+        }
+        a { color: inherit; }
+        img, svg { display: block; max-width: 100%; }
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 2.5rem); position: relative; z-index: 2; }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .site-header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.82); backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid rgba(229,236,245,0.9);
+            transition: box-shadow var(--t-med), background var(--t-med);
+        }
+        .site-header.is-scrolled { box-shadow: var(--shadow-sm); background: rgba(255,255,255,0.94); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.85rem 0; position: relative; z-index: 2; max-width: 1240px; }
+        .brand { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; flex-shrink: 0; min-width: 0; }
+        .brand-mark { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--gradient-brand); color: #fff; box-shadow: 0 6px 16px -6px rgba(37,99,235,0.5); transition: transform var(--t-med); flex-shrink: 0; }
+        .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.04); }
+        .brand-mark .icon { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+        .brand-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.15; min-width: 0; }
+        .brand-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
+        .brand-tag { font-size: 0.72rem; font-weight: 500; color: var(--text-subtle); margin-top: 2px; white-space: nowrap; }
+
+        .primary-nav { display: flex; align-items: center; min-width: 0; }
+        .nav-list { display: flex; align-items: center; gap: 0.2rem; list-style: none; }
+        .nav-link { display: inline-block; padding: 0.5rem 0.8rem; font-size: 0.9rem; font-weight: 500; color: var(--text); text-decoration: none; border-radius: var(--r-full); transition: color var(--t-fast), background var(--t-fast); white-space: nowrap; }
+        .nav-link:hover { color: var(--primary-dark); background: var(--primary-soft); }
+        .nav-cta { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: 0.4rem; padding: 0.6rem 1.1rem; font-size: 0.88rem; font-weight: 600; color: #fff; text-decoration: none; border-radius: var(--r-full); background: var(--gradient-navy); box-shadow: var(--shadow-sm); transition: transform var(--t-fast), box-shadow var(--t-fast); white-space: nowrap; }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .nav-cta .icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+        .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--navy); cursor: pointer; place-items: center; transition: background var(--t-fast), border-color var(--t-fast); flex-shrink: 0; }
+        .menu-toggle:hover { background: var(--primary-soft); border-color: #bfd4f7; }
+        .menu-toggle .icon { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .blog-hero {
+            position: relative;
+            background: #090f1d;
+            padding: 5rem 0 4rem;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+        }
+        .blog-hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1568667256549-094345857637?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            opacity: 0.18; z-index: 1;
+        }
+        .blog-hero::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, #090f1d 15%, transparent 100%);
+            z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; text-align: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.4);
+            color: #60a5fa; padding: 0.4rem 1rem; border-radius: var(--r-full);
+            font-family: 'Oswald', sans-serif; font-size: 0.75rem; font-weight: 600; 
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4.8vw, 3.4rem);
+            color: #fff; font-weight: 800; line-height: 1.18; margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .hero-title span { color: #60a5fa; }
+        .hero-meta {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem;
+            color: #94a3b8; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+        }
+        .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+        /* ============================================================
+           CENTERED LAYOUT
+           ============================================================ */
+        .page-main { flex: 1; padding-bottom: 5rem; }
+        .article-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 2.5rem;
+            align-items: start;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+        @media (max-width: 1024px) {
+            .article-shell { grid-template-columns: 1fr; }
+            .side-rail { order: 2; }
+        }
+
+        /* ============================================================
+           ARTICLE CARD
+           ============================================================ */
+        .article-body {
+            background: var(--surface);
+            border-radius: var(--r-lg);
+            padding: 2.75rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+        @media (max-width: 600px) { .article-body { padding: 1.5rem; } }
+
+        .article-body p { font-size: 1.05rem; line-height: 1.85; color: var(--text); margin-bottom: 1.5rem; }
+        .article-body h2 {
+            font-family: 'Oswald', sans-serif; font-size: 1.5rem; text-transform: uppercase;
+            letter-spacing: 0.02em; margin: 2.75rem 0 1rem; padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border); color: var(--navy);
+        }
+        .article-body h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem;
+            margin: 1.75rem 0 0.75rem; color: var(--navy);
+        }
+        .article-body ul, .article-body ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        .article-body li { margin-bottom: 0.55rem; font-size: 1.05rem; line-height: 1.8; }
+        .article-body strong { font-weight: 700; color: var(--navy); }
+        .article-body a { color: var(--primary-dark); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+        .article-body a:hover { color: var(--primary); }
+
+        /* Featured Image */
+        .featured-img-container {
+            margin: 1.5rem 0 2.5rem;
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+        }
+        .featured-img-container img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            transition: transform var(--t-med);
+        }
+        .featured-img-container:hover img { transform: scale(1.02); }
+        .img-caption {
+            background: var(--navy); color: #e2e8f0; padding: 0.75rem 1rem;
+            font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center;
+        }
+        .img-caption span { font-style: italic; color: #94a3b8; }
+
+        /* Tables */
+        .data-table {
+            width: 100%; border-collapse: collapse; margin: 1.5rem 0;
+            border-radius: var(--r-md); overflow: hidden;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .data-table th {
+            background: var(--navy); color: #fff; font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 0.85rem 1rem; text-align: left;
+        }
+        .data-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: var(--bg-alt); }
+
+        /* Callout */
+        .callout {
+            display: flex; align-items: flex-start; gap: 0.8rem;
+            padding: 1rem 1.25rem; background: var(--primary-soft);
+            border-left: 4px solid var(--primary); border-radius: var(--r-sm);
+            margin: 1.5rem 0; font-size: 0.95rem; color: var(--navy-soft); line-height: 1.6;
+        }
+        .callout i { color: var(--primary); font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+        .callout.warning { background: var(--warning-soft); border-left-color: var(--warning); }
+        .callout.warning i { color: var(--warning); }
+        .callout.danger { background: var(--danger-soft); border-left-color: var(--danger); }
+        .callout.danger i { color: var(--danger); }
+
+        /* CTA Banner */
+        .tool-cta-banner {
+            background: var(--gradient-navy);
+            border-radius: var(--r-md);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            text-decoration: none;
+            transition: transform var(--t-fast);
+            box-shadow: var(--shadow-md);
+        }
+        .tool-cta-banner:hover { transform: translateY(-2px); }
+        .tool-cta-text { position: relative; z-index: 2; color: #fff; flex: 1; min-width: 200px; }
+        .tool-cta-text h4 { color: #fff; font-size: 1.15rem; margin-bottom: 0.3rem; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .tool-cta-text p { color: #a9b8ce; font-size: 0.9rem; margin: 0; line-height: 1.5; }
+        .tool-cta-btn {
+            position: relative; z-index: 2; background: rgba(255,255,255,0.15);
+            color: #fff; padding: 0.6rem 1.2rem; border-radius: var(--r-full);
+            font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(255,255,255,0.3);
+            white-space: nowrap; display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        /* FAQ */
+        .faq-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+        .faq-item { background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+        .faq-item[open] { background: var(--surface); box-shadow: var(--shadow-sm); }
+        .faq-item summary { list-style: none; cursor: pointer; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-chevron { width: 18px; height: 18px; color: var(--text-subtle); transition: transform var(--t-med); }
+        .faq-item[open] .faq-chevron { transform: rotate(180deg); color: var(--primary); }
+        .faq-answer { padding: 0 1.25rem 1.25rem; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; }
+
+        /* ============================================================
+           ANIMATED SIDE RAIL
+           ============================================================ */
+        .side-rail {
+            position: sticky;
+            top: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .rail-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .rail-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--bg-alt);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .rail-title i { color: var(--primary); }
+
+        /* Animated step icons */
+        .rail-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .rail-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.6rem 0.5rem;
+            border-radius: var(--r-sm);
+            transition: background var(--t-fast);
+            text-decoration: none;
+            color: inherit;
+        }
+        .rail-step:hover { background: var(--primary-soft); }
+        .rail-step-icon {
+            width: 34px; height: 34px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            display: grid;
+            place-items: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: transform var(--t-med), background var(--t-fast), color var(--t-fast);
+        }
+        .rail-step:hover .rail-step-icon {
+            transform: translateY(-2px) scale(1.05);
+            background: var(--primary);
+            color: #fff;
+        }
+        .rail-step-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.4;
+        }
+        .rail-step-text small {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-subtle);
+            font-weight: 400;
+        }
+
+        /* Animated feature badges */
+        .rail-badges {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+        .rail-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.75rem 0.5rem;
+            background: var(--bg-alt);
+            border-radius: var(--r-sm);
+            text-align: center;
+            transition: transform var(--t-fast), box-shadow var(--t-fast);
+        }
+        .rail-badge:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .rail-badge i {
+            font-size: 1.1rem;
+            color: var(--primary);
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+        .rail-badge:nth-child(2) i { animation-delay: 0.4s; color: var(--teal); }
+        .rail-badge:nth-child(3) i { animation-delay: 0.8s; color: var(--warning); }
+        .rail-badge:nth-child(4) i { animation-delay: 1.2s; color: var(--success); }
+        .rail-badge span {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Animated watermark preview */
+        .rail-preview {
+            position: relative;
+            background: var(--bg-alt);
+            border-radius: var(--r-sm);
+            padding: 1.25rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 110px;
+        }
+        .rail-preview::before {
+            content: 'CONFIDENTIAL';
+            position: absolute;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: rgba(220,38,38,0.15);
+            transform: rotate(-18deg);
+            letter-spacing: 0.1em;
+            animation: watermarkPulse 3s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        @keyframes watermarkPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        .rail-preview-doc {
+            width: 46px;
+            height: 58px;
+            border-radius: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 1;
+        }
+        .rail-preview p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+            margin: 0.5rem 0 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animated checklist */
+        .rail-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .rail-check {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 0.6rem;
+            border-radius: var(--r-sm);
+            background: var(--bg-alt);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: background var(--t-fast), transform var(--t-fast);
+        }
+        .rail-check:hover {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            transform: translateX(3px);
+        }
+        .rail-check i {
+            color: var(--success);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        /* Quick links */
+        .rail-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .rail-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 0.7rem;
+            border-radius: var(--r-sm);
+            background: var(--bg-alt);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all var(--t-fast);
+        }
+        .rail-link:hover {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            transform: translateX(4px);
+        }
+        .rail-link i { color: var(--primary); font-size: 0.85rem; }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .site-footer { background: var(--gradient-navy); color: #c7d3e6; padding: 3.5rem 0 0; margin-top: 3rem; position: relative; z-index: 2; overflow: hidden; }
+        .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.75rem; position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; }
+        .footer-brand .brand-mark { background: rgba(255,255,255,0.1); box-shadow: none; border: 1px solid rgba(255,255,255,0.12); }
+        .footer-brand .brand-name { color: #fff; }
+        .footer-brand .brand-tag { color: #8fa3c0; }
+        .footer-about { margin-top: 1.1rem; font-size: 0.9rem; line-height: 1.7; color: #a9b8ce; max-width: 330px; }
+        .footer-col h4 { color: #fff; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 1rem; }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+        .footer-col a { font-size: 0.88rem; color: #a9b8ce; text-decoration: none; transition: color var(--t-fast), padding-left var(--t-fast); }
+        .footer-col a:hover { color: #fff; padding-left: 3px; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.4rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.82rem; color: #8fa3c0; position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; }
+        .footer-bottom a { color: #c7d3e6; text-decoration: none; }
+        .footer-bottom a:hover { color: #fff; }
+        .footer-legal { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+            .footer-col--legal { grid-column: 1 / -1; }
+            .footer-col--legal ul { flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+        }
+        @media (max-width: 860px) {
+            .menu-toggle { display: grid; }
+            .primary-nav { position: fixed; top: 72px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg); padding: 0.75rem clamp(1rem, 4vw, 2rem) 1.25rem; transform: translateY(-12px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--t-med), transform var(--t-med), visibility var(--t-med); max-height: calc(100vh - 72px); overflow-y: auto; }
+            .primary-nav.is-open { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
+            .nav-list { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+            .nav-link { display: block; padding: 0.8rem 0.9rem; border-radius: 10px; font-size: 0.98rem; }
+            .nav-cta { margin: 0.5rem 0 0; justify-content: center; width: 100%; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .footer-brand { grid-column: 1 / -1; }
+            .footer-col--legal { grid-column: 1 / -1; }
+            .footer-col--legal ul { flex-direction: row; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+            .header-inner { padding: 0.75rem 0; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+            .footer-brand { grid-column: auto; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-legal { justify-content: center; }
+            .brand-tag { display: none; }
+            .tool-cta-banner { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner container">
+            <a href="/index.html" class="brand" aria-label="QuickToolsPK home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">QuickToolsPK</span>
+                    <span class="brand-tag">Free Online Tools for Everyday Tasks</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+                <svg class="icon" id="menuIconOpen" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg class="icon" id="menuIconClose" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="/index.html">Home</a></li>
+                    <li><a class="nav-link" href="/index.html#tools">All Tools</a></li>
+                    <li><a class="nav-link" href="/index.html#image-tools">Image Tools</a></li>
+                    <li><a class="nav-link" href="/index.html#more-tools">PDF Tools</a></li>
+                    <li><a class="nav-link" href="/about.html">About</a></li>
+                    <li><a class="nav-link" href="/contact.html">Contact</a></li>
+                    <li>
+                        <a class="nav-cta" href="/blog/index.html">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            Blog
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="blog-hero">
+        <div class="container hero-content">
+            <span class="hero-badge"><i class="fas fa-shield-alt"></i> PDF Protection Guide</span>
+            <h1 class="hero-title">How to Protect PDF Documents with <span>Text Watermarks</span></h1>
+            <div class="hero-meta">
+                <span><i class="far fa-calendar-alt"></i> December 16, 2026</span>
+                <span><i class="far fa-clock"></i> 7 min read</span>
+                <span><i class="far fa-user"></i> By QuickToolsPK Team</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="page-main">
+        <div class="container">
+            <div class="article-shell">
+
+                <!-- ARTICLE -->
+                <article class="article-body">
+                    <p>Sharing a PDF document does not always mean you want it to be treated as a final, public, or unrestricted file.</p>
+                    <p>You might send a business proposal to a potential client, share a draft report with your team, distribute a research document for review, or provide a copy of an official record for a specific purpose.</p>
+                    <p>In these situations, a text watermark can help communicate how the document should be handled.</p>
+                    <p>Words such as "CONFIDENTIAL," "DRAFT," "SAMPLE," and "COPY" provide a visible reminder of a document's status or intended use.</p>
+                    <p>However, a watermark is not the same as password protection or encryption. It can help identify and discourage inappropriate use, but it cannot guarantee that someone will not copy, edit, photograph, or redistribute the document.</p>
+                    <p>This guide explains how text watermarks work, when to use them, how to add them to a PDF, and what additional security measures you should consider.</p>
+
+                    <figure class="featured-img-container">
+                        <img src="../assets/images/blog/60.jpg" alt="Protect PDF documents with visible text watermarks">
+                        <figcaption class="img-caption">
+                            <span>Add a visible text watermark to communicate document status and ownership.</span>
+                            <span>Photo: Unsplash</span>
+                        </figcaption>
+                    </figure>
+
+                    <h2>What Is a Text Watermark in a PDF?</h2>
+                    <p>A text watermark is a word, phrase, name, or short message added to the pages of a PDF.</p>
+                    <p>It is commonly used to communicate information about ownership, document status, branding, or intended use.</p>
+                    <p>For example, a company might add "CONFIDENTIAL" to an internal financial report, while a designer might add "DRAFT" to a proposal that has not yet received approval.</p>
+                    <p>Common text watermark examples include:</p>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Watermark Text</th>
+                                <th>Typical Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>CONFIDENTIAL</td><td>Indicates restricted or sensitive content</td></tr>
+                            <tr><td>DRAFT</td><td>Shows that the document is unfinished</td></tr>
+                            <tr><td>SAMPLE</td><td>Identifies an example or demonstration copy</td></tr>
+                            <tr><td>COPY</td><td>Distinguishes a copy from an original</td></tr>
+                            <tr><td>FOR REVIEW ONLY</td><td>Indicates that feedback is requested</td></tr>
+                            <tr><td>INTERNAL USE ONLY</td><td>Communicates internal distribution</td></tr>
+                            <tr><td>COMPANY NAME</td><td>Identifies the organization associated with a document</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p>The best watermark is short, clear, and relevant to the document.</p>
+
+                    <h2>Why Should You Add Text Watermarks to PDF Documents?</h2>
+
+                    <h3>1. Communicate Confidentiality</h3>
+                    <p>A "CONFIDENTIAL" watermark can remind readers that a document contains information intended for a limited audience. Businesses may use it on internal reports, financial summaries, employee documents, and private proposals.</p>
+                    <p>However, the label itself does not restrict access. Anyone who can open the file may still be able to copy or share it unless additional security controls are applied.</p>
+
+                    <h3>2. Identify Draft Documents</h3>
+                    <p>When a proposal or report is still being reviewed, a "DRAFT" watermark helps distinguish it from an approved version. This can reduce confusion when several versions of a document are being circulated.</p>
+
+                    <h3>3. Display Company Ownership</h3>
+                    <p>Adding a company name to a PDF can make the source of a document more recognizable. This can be useful for business proposals, presentations, training documents, and branded reports.</p>
+                    <p>A watermark does not establish legal ownership by itself, but it can provide a visible ownership notice.</p>
+
+                    <h3>4. Label Sample Documents</h3>
+                    <p>If you share a sample report, template, or demonstration document, a "SAMPLE" watermark can help prevent readers from mistaking it for a final deliverable.</p>
+
+                    <h3>5. Communicate Intended Use</h3>
+                    <p>A phrase such as "FOR REVIEW ONLY" or "NOT FOR DISTRIBUTION" can communicate the intended purpose of a document. This is particularly useful when sharing files with clients, colleagues, contractors, or external reviewers.</p>
+
+                    <h2>How to Add a Text Watermark to a PDF Online</h2>
+                    <p>You can use the free <a href="https://www.quicktoolspk.com/pdf-watermark.html">QuickToolsPK Add Watermark to PDF tool</a> to add custom text to your PDF pages.</p>
+                    <p>It supports custom watermark wording, color selection, and opacity adjustment. The watermark is applied to every page of the selected document.</p>
+                    <p>Follow these steps:</p>
+
+                    <h3>Step 1: Open the PDF Watermark Tool</h3>
+                    <p>Visit the <a href="https://www.quicktoolspk.com/pdf-watermark.html">QuickToolsPK PDF Watermark tool</a>. The tool works directly in your browser, so you do not need to install a separate PDF editor.</p>
+
+                    <h3>Step 2: Select Your PDF Document</h3>
+                    <p>Click Select PDF File or drag and drop your PDF into the upload area. The tool accepts files up to 100 MB. Choose the document you want to mark.</p>
+
+                    <h3>Step 3: Enter the Watermark Text</h3>
+                    <p>Type the message you want to appear on your PDF pages. You can use examples such as:</p>
+                    <ul>
+                        <li>CONFIDENTIAL</li>
+                        <li>DRAFT</li>
+                        <li>SAMPLE</li>
+                        <li>COMPANY NAME</li>
+                        <li>INTERNAL USE ONLY</li>
+                        <li>FOR REVIEW ONLY</li>
+                    </ul>
+                    <p>Choose wording that accurately describes the document. Avoid using "CONFIDENTIAL" on a document that is intended for unrestricted public distribution, as this can create unnecessary confusion.</p>
+
+                    <h3>Step 4: Select the Watermark Color</h3>
+                    <p>Choose a color that is visible but does not distract from the original PDF content. A subtle gray or another muted shade may work well for business reports and proposals.</p>
+
+                    <h3>Step 5: Adjust the Opacity</h3>
+                    <p>Opacity controls how visible the watermark appears. A more transparent watermark is less distracting, while a stronger watermark is easier to notice.</p>
+                    <p>QuickToolsPK provides an opacity slider, initially set to 30%. Choose a suitable visibility level based on the content and intended use of your PDF.</p>
+
+                    <h3>Step 6: Apply the Text Watermark</h3>
+                    <p>Click Apply Watermark. The selected text is applied across every page of the document.</p>
+
+                    <h3>Step 7: Download Your Watermarked PDF</h3>
+                    <p>Click Download Watermarked PDF to save the updated document. Open the downloaded file and check that the watermark is visible and the original text remains readable.</p>
+
+                    <a href="https://www.quicktoolspk.com/pdf-watermark.html" class="tool-cta-banner">
+                        <div class="tool-cta-text">
+                            <h4>Try the QuickToolsPK PDF Watermark Tool</h4>
+                            <p>Add custom text watermarks to every page with color and opacity controls.</p>
+                        </div>
+                        <div class="tool-cta-btn">
+                            Open Tool <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </a>
+
+                    <h2>Best Text Watermark Ideas for Different Documents</h2>
+                    <p>Choosing the right wording is important because a watermark should communicate a clear message.</p>
+
+                    <h3>For Business Reports</h3>
+                    <p>Recommended examples:</p>
+                    <ul>
+                        <li>CONFIDENTIAL</li>
+                        <li>INTERNAL USE ONLY</li>
+                        <li>COMPANY NAME</li>
+                        <li>NOT FOR PUBLIC DISTRIBUTION</li>
+                    </ul>
+                    <p>These labels can help identify the intended audience and status of a business report.</p>
+
+                    <h3>For Client Proposals</h3>
+                    <p>Recommended examples:</p>
+                    <ul>
+                        <li>DRAFT</li>
+                        <li>PROPOSAL</li>
+                        <li>FOR REVIEW ONLY</li>
+                        <li>PRELIMINARY VERSION</li>
+                    </ul>
+                    <p>These labels help distinguish a proposal under review from a final approved document.</p>
+
+                    <h3>For Educational Documents</h3>
+                    <p>Recommended examples:</p>
+                    <ul>
+                        <li>SAMPLE</li>
+                        <li>STUDY MATERIAL</li>
+                        <li>FOR EDUCATIONAL USE</li>
+                        <li>DEMONSTRATION COPY</li>
+                    </ul>
+                    <p>Use wording that accurately describes the document's purpose and permissions.</p>
+
+                    <h3>For Design and Creative Work</h3>
+                    <p>Recommended examples:</p>
+                    <ul>
+                        <li>PREVIEW</li>
+                        <li>SAMPLE DESIGN</li>
+                        <li>DRAFT CONCEPT</li>
+                        <li>COPYRIGHT © [YEAR] [OWNER NAME]</li>
+                    </ul>
+                    <p>Use a copyright notice only when you have the relevant rights or ownership. A watermark alone does not prove ownership or prevent infringement.</p>
+
+                    <h3>For Internal Documents</h3>
+                    <p>Recommended examples:</p>
+                    <ul>
+                        <li>INTERNAL USE ONLY</li>
+                        <li>CONFIDENTIAL</li>
+                        <li>NOT FOR DISTRIBUTION</li>
+                        <li>REVIEW COPY</li>
+                    </ul>
+                    <p>Make sure the wording follows your organization's document-handling policies.</p>
+
+                    <h2>Does a Watermark Actually Protect a PDF?</h2>
+                    <p>A watermark can help communicate ownership, confidentiality, or document status, but it is important to understand its limitations.</p>
+                    <div class="callout warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span><strong>A visible watermark is a deterrent and identification mark, not a complete security system.</strong></span>
+                    </div>
+                    <p>For example, adding "CONFIDENTIAL" to a PDF does not automatically stop someone from:</p>
+                    <ul>
+                        <li>Copying text from the document</li>
+                        <li>Taking screenshots</li>
+                        <li>Printing the pages</li>
+                        <li>Sharing the file with someone else</li>
+                        <li>Editing or removing the watermark using PDF software</li>
+                    </ul>
+                    <p>A watermark may discourage casual misuse, but it cannot guarantee protection against deliberate copying or redistribution.</p>
+                    <p>If your document contains sensitive information, consider additional security measures.</p>
+
+                    <h2>Other Ways to Protect Your PDF Documents</h2>
+
+                    <h3>1. Use Password Protection</h3>
+                    <p>A PDF password can restrict access to a document. Depending on the software and security settings, you may require a password before someone can open the file. Use a strong, unique password and share it through a separate communication channel when appropriate.</p>
+
+                    <h3>2. Restrict Editing and Printing</h3>
+                    <p>Some PDF software supports permissions that limit actions such as editing, printing, or copying. These controls can discourage casual changes, but they are not an absolute guarantee against every method of extracting or reproducing information.</p>
+
+                    <h3>3. Remove Sensitive Information Before Sharing</h3>
+                    <p>If a PDF contains private information, consider using proper redaction rather than simply covering text with a shape or watermark. A correct redaction process removes the underlying information instead of only hiding its appearance.</p>
+
+                    <h3>4. Share Only the Necessary Pages</h3>
+                    <p>Do not distribute an entire document if the recipient only needs a few pages. You can use a <a href="https://www.quicktoolspk.com/pdf-delete-pages.html">PDF page deletion</a> or <a href="https://www.quicktoolspk.com/pdf-split.html">splitting tool</a> to prepare a smaller, more relevant document.</p>
+
+                    <h3>5. Keep an Original Copy</h3>
+                    <p>Save an untouched copy of your original PDF before adding a watermark or making other changes. This gives you a reference version if you need to create another copy later.</p>
+
+                    <h2>Common Mistakes to Avoid When Using PDF Watermarks</h2>
+
+                    <h3>Using a Watermark That Is Too Dark</h3>
+                    <p>A very visible watermark can make the original content difficult to read.</p>
+                    <p><strong>Better approach:</strong> Choose a subtle color and appropriate opacity.</p>
+
+                    <h3>Using Vague Watermark Text</h3>
+                    <p>A label such as "IMPORTANT" does not explain how a document should be handled.</p>
+                    <p><strong>Better approach:</strong> Use clear wording such as "DRAFT," "CONFIDENTIAL," or "FOR REVIEW ONLY."</p>
+
+                    <h3>Assuming a Watermark Prevents Copying</h3>
+                    <p>A watermark is not encryption or access control.</p>
+                    <p><strong>Better approach:</strong> Use password protection, appropriate permissions, and secure sharing practices when necessary.</p>
+
+                    <h3>Forgetting to Review the Final PDF</h3>
+                    <p>A watermark may affect the readability of tables, charts, and detailed text.</p>
+                    <p><strong>Better approach:</strong> Review the entire document before distributing it.</p>
+
+                    <h3>Sharing a Sensitive Document Without Checking Permissions</h3>
+                    <p>Even a watermarked document may expose information to unintended readers if it is shared too broadly.</p>
+                    <p><strong>Better approach:</strong> Check recipients, access permissions, and the contents of the file before sending it.</p>
+
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <details class="faq-item">
+                            <summary>What is the purpose of a text watermark in a PDF?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">A text watermark communicates ownership, branding, confidentiality, or document status. Common examples include "CONFIDENTIAL," "DRAFT," and "SAMPLE."</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Does a watermark prevent someone from copying a PDF?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">No. A watermark does not technically prevent copying, printing, screenshots, or redistribution. It provides a visible notice or deterrent rather than complete security.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I add a confidential watermark to every PDF page?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. QuickToolsPK applies the selected text watermark to every page of the PDF.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I add my company name as a PDF watermark?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. You can type your company name or another custom phrase into the watermark text field.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I change the watermark color and opacity?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. QuickToolsPK lets you select a color and adjust the opacity using its slider.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I use different watermarks on different PDF pages?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">QuickToolsPK currently applies one text watermark to every page. If you need different wording or page-specific watermarks, use a PDF editor that supports individual page selection.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I add an image or logo watermark?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">The QuickToolsPK tool currently supports text watermarks only. You will need a different PDF editor for image or logo watermarks.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Is a watermarked PDF still editable?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">A watermark does not automatically make a PDF read-only. The document may still be editable depending on the software and security permissions applied to it.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Can I remove a watermark after adding it?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">It depends on how the watermark was added and the PDF's structure. Do not assume it can always be removed cleanly. Keeping an original unwatermarked copy is the safest approach.</div>
+                        </details>
+                        <details class="faq-item">
+                            <summary>Is QuickToolsPK's PDF watermark tool free?<svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                            <div class="faq-answer">Yes. The tool is free to use and processes the PDF locally in your browser without requiring an account.</div>
+                        </details>
+                    </div>
+
+                    <h2>Conclusion</h2>
+                    <p>Text watermarks are a simple way to communicate ownership, confidentiality, document status, and intended use.</p>
+                    <p>Whether you are sharing a business proposal, a draft report, a sample document, or an internal file, a clear watermark can help readers understand how the document should be treated.</p>
+                    <p>However, remember that a watermark alone does not prevent unauthorized access, copying, or redistribution. For sensitive documents, combine visible watermarks with suitable password protection, permissions, and careful file-sharing practices.</p>
+                    <p>With the <a href="https://www.quicktoolspk.com/pdf-watermark.html">QuickToolsPK Add Watermark to PDF tool</a>, you can enter custom text, choose its color, adjust opacity, and apply it to every page of your PDF directly in your browser.</p>
+                    <p><strong>Add a text watermark to your PDF and make your document's purpose clear.</strong></p>
+                </article>
+
+                <!-- SIDE RAIL WITH ANIMATED ICONS -->
+                <aside class="side-rail">
+                    <!-- Step-by-step animated icons -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-list-ol"></i> Steps at a Glance</div>
+                        <div class="rail-steps">
+                            <a href="#step-1" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-folder-open"></i></span>
+                                <span class="rail-step-text">Open tool <small>Launch PDF Watermark</small></span>
+                            </a>
+                            <a href="#step-2" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-file-pdf"></i></span>
+                                <span class="rail-step-text">Select PDF <small>Upload up to 100 MB</small></span>
+                            </a>
+                            <a href="#step-3" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-font"></i></span>
+                                <span class="rail-step-text">Enter text <small>CONFIDENTIAL, DRAFT, etc.</small></span>
+                            </a>
+                            <a href="#step-4" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-palette"></i></span>
+                                <span class="rail-step-text">Choose color <small>Subtle shades recommended</small></span>
+                            </a>
+                            <a href="#step-5" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-adjust"></i></span>
+                                <span class="rail-step-text">Adjust opacity <small>Default starts at 30%</small></span>
+                            </a>
+                            <a href="#step-6" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-stamp"></i></span>
+                                <span class="rail-step-text">Apply watermark <small>Every page gets marked</small></span>
+                            </a>
+                            <a href="#step-7" class="rail-step">
+                                <span class="rail-step-icon"><i class="fas fa-download"></i></span>
+                                <span class="rail-step-text">Download PDF <small>Review before sharing</small></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Animated feature badges -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-star"></i> Why QuickToolsPK</div>
+                        <div class="rail-badges">
+                            <div class="rail-badge">
+                                <i class="fas fa-lock"></i>
+                                <span>Local processing</span>
+                            </div>
+                            <div class="rail-badge">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span>100% Free</span>
+                            </div>
+                            <div class="rail-badge">
+                                <i class="fas fa-stamp"></i>
+                                <span>Custom text</span>
+                            </div>
+                            <div class="rail-badge">
+                                <i class="fas fa-user-slash"></i>
+                                <span>No account</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Animated watermark preview -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-eye"></i> Watermark Preview</div>
+                        <div class="rail-preview">
+                            <div class="rail-preview-doc">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <p>A visible watermark communicates document status and ownership.</p>
+                        </div>
+                    </div>
+
+                    <!-- Protection checklist -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-clipboard-check"></i> Protection Checklist</div>
+                        <div class="rail-checklist">
+                            <div class="rail-check"><i class="fas fa-check-circle"></i> Watermark text clear</div>
+                            <div class="rail-check"><i class="fas fa-check-circle"></i> Color subtle</div>
+                            <div class="rail-check"><i class="fas fa-check-circle"></i> Opacity balanced</div>
+                            <div class="rail-check"><i class="fas fa-check-circle"></i> Password if needed</div>
+                            <div class="rail-check"><i class="fas fa-check-circle"></i> Permissions reviewed</div>
+                            <div class="rail-check"><i class="fas fa-check-circle"></i> Original kept safe</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick links -->
+                    <div class="rail-card">
+                        <div class="rail-title"><i class="fas fa-link"></i> Related Tools</div>
+                        <div class="rail-links">
+                            <a href="https://www.quicktoolspk.com/pdf-watermark.html" class="rail-link">
+                                <i class="fas fa-stamp"></i> PDF Watermark
+                            </a>
+                            <a href="https://www.quicktoolspk.com/pdf-delete-pages.html" class="rail-link">
+                                <i class="fas fa-trash-alt"></i> Delete PDF Pages
+                            </a>
+                            <a href="https://www.quicktoolspk.com/pdf-split.html" class="rail-link">
+                                <i class="fas fa-cut"></i> Split PDF
+                            </a>
+                            <a href="https://www.quicktoolspk.com/pdf-merge.html" class="rail-link">
+                                <i class="fas fa-object-group"></i> Merge PDF
+                            </a>
+                            <a href="https://www.quicktoolspk.com/pdf-compress.html" class="rail-link">
+                                <i class="fas fa-compress"></i> PDF Compressor
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a href="/index.html" class="brand" aria-label="QuickToolsPK home">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </span>
+                        <span class="brand-text">
+                            <span class="brand-name">QuickToolsPK</span>
+                            <span class="brand-tag">Free Online Tools for Everyday Tasks</span>
+                        </span>
+                    </a>
+                    <p class="footer-about">Fast, private, and free image and PDF tools that work right in your browser. No accounts, no uploads, no clutter.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Tools</h4>
+                    <ul>
+                        <li><a href="/img-compress.html">Image Compressor</a></li>
+                        <li><a href="/img-resizer.html">Image Resizer</a></li>
+                        <li><a href="/img-fmt-converter.html">Image Format Converter</a></li>
+                        <li><a href="/JPG-to-PDF-Converter.html">JPG to PDF Converter</a></li>
+                        <li><a href="/social-media-image-resizer.html">Social Media Image Resizer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Popular Categories</h4>
+                    <ul>
+                        <li><a href="/index.html#image-tools">Image Tools</a></li>
+                        <li><a href="/index.html#more-tools">PDF Tools</a></li>
+                        <li><a href="/index.html#image-tools">Converters</a></li>
+                        <li><a href="/img-compress.html">Compressors</a></li>
+                        <li><a href="/blog/index.html" target="_blank" rel="noopener">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="/about.html">About Us</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                        <li><a href="/updates.html">Updates</a></li>
+                        <li><a href="/index.html#faq">FAQ</a></li>
+                        <li><a href="/index.html#faq">How It Works</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-col--legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2024 QuickToolsPK. All rights reserved.</span>
+                <ul class="footer-legal" aria-label="Legal links">
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        'use strict';
+        const siteHeader = document.getElementById('siteHeader');
+        const menuToggle = document.getElementById('menuToggle');
+        const primaryNav = document.getElementById('primaryNav');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        let ticking = false;
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                window.requestAnimationFrame(function () {
+                    siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        function setMenu(open) {
+            primaryNav.classList.toggle('is-open', open);
+            menuToggle.setAttribute('aria-expanded', String(open));
+            menuIconOpen.style.display = open ? 'none' : 'block';
+            menuIconClose.style.display = open ? 'block' : 'none';
+        }
+        menuToggle.addEventListener('click', function () { setMenu(!primaryNav.classList.contains('is-open')); });
+        primaryNav.addEventListener('click', function (e) {
+            if (e.target.closest('a') && window.innerWidth <= 860) setMenu(false);
+        });
+        document.addEventListener('click', function (e) {
+            if (!primaryNav.contains(e.target) && !menuToggle.contains(e.target) && primaryNav.classList.contains('is-open')) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) { setMenu(false); menuToggle.focus(); }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 860 && primaryNav.classList.contains('is-open')) setMenu(false);
+        });
+    })();
+    </script>
+</body>
+</html>
